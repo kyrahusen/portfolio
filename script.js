@@ -1,0 +1,1073 @@
+/* =========================================================
+   1. YOUR CONTENT: edit everything in this block
+   ========================================================= */
+const PORTFOLIO = {
+  name: "Kyra Husen",
+  role: "Artist, Bioengineer & Maker",
+
+  // Your conductor. By default it's a backlit silhouette; tweak the options to match you,
+  // or set `image` to a portrait or illustration of yourself (e.g. "img/me.png").
+  conductor: {
+    image: "",
+    photo: "img/me.JPG",
+    hairStyle: "ponytail", // "ponytail" | "long" | "short"
+    cap: true,             // the conductor's cap
+    glasses: false,
+    beard: false,
+    greeting: "Meet Kyra!",
+  },
+
+  // The conductor's cab (lead car) = your About page
+  about: {
+    color: "#f1ece6",
+    letter: "K",          // the route letter in the glowing circle on the front of the train
+    heading: "Hi, my name is Kyra!", // wrap words in *stars* to make them italic
+    bio: ["After finishing my bachelor's in Biological Engineering at Cornell University, I wanted to pursue something where I could express myself more, which led me to an MFA in Design and Technology at Parsons.", 
+      "I've always been fascinated with the physical environment. It's the reason I pursued bioengineering in the first place. To me, bioengineering is a way to create more environmentally friendly materials. Now, in my MFA, I am approaching that same fascination from a different angle, focusing on what it means to appreciate our surroundings on a daily basis. What can I do as an artist to help others appreciate their physical surroundings more?"    ],
+    facts: [
+      { label: "Based in", value: "Manhattan, NY" },
+      { label: "Currently", value: "Looking for a Summer 2027 internship" },
+      { label: "Commute", value: "The L. Still figuring out how to volunteer for L Train Thanksgiving." },
+    ],
+    skills: ["Photography & Videography", "Lightroom", "Premiere Pro", "Photoshop","Arduino", "Laser Cutting", "Woodworking"],
+    links: [
+      { label: "Email", href: "mailto:kyrahusen@gmail.com,husek870@newschool.edu" },,
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/kyra-husen/" },
+      { label: "Résumé", href: "https://drive.google.com/file/d/1k3AmHOfGWNoS3jV32wE8gAzlZ35GeeaY/view?usp=sharing" },
+    ],
+  },
+
+  // One subway car per category. Add, remove or reorder freely.
+  //
+  // Each project can have:
+  //   title, year, tags          shown on the card and in the project window
+  //   description                one or two lines on the card
+  //   body                       the full write-up in the project window: a list of paragraphs
+  //   embed                      a live sketch or video that plays in the project window
+  //   textFirst: true            show the writing above the video instead of below it
+  //   images                     a list of images for the window: "img/a.jpg" or { src: "img/a.jpg", caption: "..." }
+  //   cover                      the card's image (if left out, the first image is used)
+  //   link, linkLabel            optional button in the window that opens the original elsewhere
+  // Each car gets an accent color from the site palette (orange, teal, pink, blue); colors can repeat.
+  lines: [
+    {
+      id: "photo-film",
+      color: "#f08a3c",
+      title: "Photo & Film",
+      short: "Photo & Film",
+      projects: [
+        {
+          title: "Love Should Change You.",
+          year: "2026",
+          description: "A short film accompanying a poem about love.",
+          body: "When I made this film, I was feeling especially compelled to make a piece about love. I realized I had been avoiding it because I was afraid I couldn't do the love I'd experienced justice. The challenge was to capture the joy of being in love, of being in a healthy relationship, in so few words and so little footage. Also, most love stories rely on drama, but a healthy love doesn't have this. So how could I keep the audience compelled to watch?",          
+          tags: ["Writing","Filmmaking"],
+          cover: "img/photo/lovefilm/lovethumbnail.jpg",
+          embed: "https://www.youtube.com/embed/gOcPYc3z20g?si=N-dwdQYKtW4LMrqP",
+          embedRatio: "16 / 9",
+          textFirst: true
+        },
+          {
+          title: "NYFW People's Runaway 2026",
+          year: "2026",
+          description: "BTS Shots for Quine Li",
+          body: ["For NYFW, I had the privilege of working with Kuai Li, the designer behind Quine Li, a Brooklyn-based brand known for its sculptural womenswear that has dressed the likes of Kylie Jenner, Megan Thee Stallion and Michelle Yeoh. Quine Li was one of five emerging Brooklyn designers featured in KidSuper's People's Runway at Brooklyn Borough Hall. While volunteering to dress models backstage, I brought my camera along to capture these shots."],          
+          cover: "img/photo/nyfw26/DSC03336 copy.jpg",
+          images: [
+            "img/photo/nyfw26/DSC03336 copy.jpg",
+            ["img/photo/nyfw26/DSC03309 copy.jpg", "img/photo/nyfw26/DSC03324 copy.jpg", "img/photo/nyfw26/DSC03365-2 copy.jpg"],
+          ],
+        },             
+        {
+          title: "Africa 2026",
+          year: "2026",
+          description: "Flicks from a trip to South Africa, Rwanda and Kenya.",
+          body: ["It's always a treat to document wildlife. Animals are unpredictable, so it's always a dopamine hit when I produce a photo I am happy with."
+          ],          
+          tags: [],
+          cover: "img/photo/africa2026/DSC02623 copy.jpg",
+          images: [
+            "img/photo/africa2026/DSC02027 copy.jpg",
+            "img/photo/africa2026/DSC02623 copy.jpg",
+            ["img/photo/africa2026/DSC02511 copy.jpg", "img/photo/africa2026/DSC02528 copy.jpg"],
+            ["img/photo/africa2026/DSC02207 copy.jpg", "img/photo/africa2026/DSC02400 copy.jpg"],
+            ["img/photo/africa2026/DSC02653 copy.jpg", "img/photo/africa2026/DSC02176 copy.jpg"],
+          ],
+        }, 
+        {
+          title: "Thread Magazine SS23",
+          year: "Spring 2023",
+          description: "Photos for Thread, Cornell University's premier fashion magazine.",
+          body: ["The theme of the SS23 issue was 'Chosen Families.' These photos were for the 'Under the House' spread, which focused on the repression of identity that queer individuals experience when they don't have a supportive family and on the importance of finding a chosen family. I also co-directed this spread, bringing together the vision of the editorial writers with the work of the photographers, makeup artist, and set designers."
+          ],          
+          tags: ["Fashion", "Editorial"],
+          cover: "img/photo/thread/IMG_7120 copy.jpg",
+          images: [
+            "img/photo/thread/IMG_7120 copy.jpg",
+            ["img/photo/thread/IMG_6984 copy.jpg", "img/photo/thread/IMG_7192 copy.jpg"],
+            "img/photo/thread/brainstorm.jpg",
+          ],
+        },      
+        {
+          title: "Serengeti",
+          year: "July 2022",
+          description: "Intimate portraits of wild animals on 35mm film.",
+          body: ["I wanted to challenge myself by shooting only with my 35mm analog camera, which has no zoom lens. Wildlife photography is usually approached with gigantic zoom lenses, but I was curious to see what I could create without one. The result is a series of intimate portraits of wild animals. The animals look gentle rather than threatening, the way we're so often warned they are."],
+          tags: ["35mm"],
+          cover: "img/photo/tanzania/000022520025.jpg",
+          images: [["img/photo/tanzania/000022520012.jpg", "img/photo/tanzania/000022520009.jpg", "img/photo/tanzania/000022520011.jpg"],
+            "img/photo/tanzania/000022520006.jpg",
+          ],
+        },
+            { title: "Borneo", 
+          year: "June 2022", 
+          cover: "img/photo/borneo/000007130016.jpg", 
+          description: "Critically endangered orangutans in Borneo on 35mm film.",
+          body:"On a personal trip to Tanjung Puting, Borneo, I had the privilege of observing these gentle giants.", 
+          tags: ["35mm"], 
+          images: [
+            "img/photo/borneo/000007130016.jpg",
+            ["img/photo/borneo/8jRZE.jpg","img/photo/borneo/M85zP.jpg","img/photo/borneo/g9n4p.jpg"],
+            ["img/photo/borneo/000007130004.jpg","img/photo/borneo/000007130023.JPG"],
+          
+          ]},
+            { title: "Legian Boardriders", 
+          year: "May 2022", 
+          cover: "img/photo/legian/000013790028.JPG", 
+          description: "Surf competition, captured on 35mm film.", 
+          body:"While learning to surf in Bali, I had the opportunity to document a local surf competition.",
+          tags: ["35mm"], 
+          images:[["img/photo/legian/000013790024 2.JPG","img/photo/legian/000013790019.jpg"],
+            "img/photo/legian/000013790022.JPG",
+            "img/photo/legian/000013790027.JPG",
+            "img/photo/legian/000013790028.JPG",
+            "img/photo/legian/000013790031.JPG",
+            ["img/photo/legian/000013790033.jpg","img/photo/legian/0000050369.jpg"]
+          ],},
+          {
+          title: "Photo Diary",
+          year: "Ongoing",
+          description: "Moments from my personal life.",
+          tags: [],
+          cover: "img/photo/film-diary/DSCN0382 copy.jpg",
+          body: [
+            "Some photos I've taken over the years that I really like, but don't belong in any specific project. Sometimes photography comes with a goal and at other times it's just about capturing what I find interesting.",
+          ],
+                    images: [
+            ["img/photo/film-diary/DSC03213 copy.jpg", "img/photo/film-diary/DSC01991 copy.jpg", "img/photo/film-diary/DSC01989 copy.jpg"],
+            ["img/photo/film-diary/DSC00825 copy.jpg", "img/photo/film-diary/DSCN0382 copy.jpg"],
+            ["img/photo/film-diary/IMG_4350 copy.JPG", "img/photo/film-diary/IMG_4355 copy.JPG", "img/photo/film-diary/IMG_4362 copy.JPG"],
+            ["img/photo/film-diary/IMG_4364 copy.JPG", "img/photo/film-diary/IMG_4370 copy.JPG", "img/photo/film-diary/IMG_4371 copy.JPG"],
+            ["img/photo/film-diary/IMG_3895 copy.jpg", "img/photo/film-diary/0000050386.jpg"],
+          ],
+        },
+      ],
+    },
+    {
+      id: "bioengineering",
+      color: "#1f9fae",
+      title: "Bioengineering",
+      short: "Bioengineering",
+      projects: [
+        { title: "Research Project", year: "2026", description: "The question you investigated, your method, and what you found. Link the paper or poster if there is one.", tags: ["Research", "Wet lab"], link: "https://example.com", image: "" },
+        { title: "Device Prototype", year: "2025", description: "A bio-device or tool you designed: the problem it solves and how far it got.", tags: ["Prototype", "CAD"], link: "https://example.com", image: "" },
+      ],
+    },
+    {
+      id: "interactive",
+      color: "#f4a3dc",
+      title: "Interactive Installation",
+      short: "Installation",
+      projects: [
+        { title: "Installation Piece", year: "2026", description: "What visitors experience, how it responds to them, and where it was shown.", tags: ["Sensors", "Projection"], link: "https://example.com", image: "" },
+        { title: "Responsive Light Work", year: "2025", description: "The tech behind it in a phrase, and what you wanted people to feel.", tags: ["Arduino", "LEDs"], link: "https://example.com", image: "" },
+        { title: "Sound Environment", year: "2024", description: "A short description of the space, the audience and the interaction.", tags: ["TouchDesigner", "Audio"], link: "https://example.com", image: "" },
+      ],
+    },
+    {
+      id: "fabrication",
+      color: "#2ec4d6",
+      title: "Fabrication",
+      short: "Fabrication",
+      projects: [
+        { title: "Furniture Piece", year: "2026", description: "Materials, process and dimensions, plus what you learned making it.", tags: ["Wood", "CNC"], link: "https://example.com", image: "" },
+        { title: "Laser-cut Object", year: "2025", description: "What it is, what it's made of, and how many iterations it took.", tags: ["Laser cutting", "Acrylic"], link: "https://example.com", image: "" },
+      ],
+    },
+    {
+      id: "coding",
+      color: "#f08a3c",
+      title: "Coding",
+      short: "Coding",
+      projects: [
+        {
+          title: "Painting with Basic Shapes",
+          year: "2026",
+          description: "Exploring different shapes in psj5.",
+          tags: ["p5.js", "OpenProcessing"],
+          embed: "https://openprocessing.org/sketch/3003542/embed/?plusEmbedHash=5e91c268&userID=608381&plusEmbedTitle=true&show=sketch",
+          embedRatio: "1 / 1",
+          cover: "img/coding/basic-shapes.jpg", 
+          body: ["For this class assignment, a classmate described a memory to me, and I recreated it as a painting made entirely with code. Their memory was a sunset over a lake, so I reflected and rotated shapes across an axis to mirror the sky in the water. I used the MULTIPLY blend mode so the reflected shapes appear darker, the way a real reflection would."],
+          images: [
+            // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
+          ],
+          link: "https://oppr.org/s/8RMXFaGH",
+          linkLabel: "View on OpenProcessing",
+        },
+        {
+          title: "Random Expressions",
+          year: "2026",
+          description: "An interactive sketch that generates random expressions.",
+          tags: ["p5.js", "OpenProcessing"],
+          embed: "https://openprocessing.org/sketch/3012791/embed/?plusEmbedHash=59bb8102&userID=608381&plusEmbedTitle=true&show=sketch",
+          embedRatio: "1 / 1",
+          cover: "img/coding/expressions.jpg", 
+          body: ["Press the space bar to generate a new expression, then press H to turn on a paintbrush and give the face some hair. Use the color picker to change the colors. For this class assignment, I used random() twice: once to pick one of three mouths (a smile, a frown, or a straight line), and once to tilt the eyebrows at a random angle, mirrored so they always match. Together, they create a new mood with every press. The hairbrush only paints near the edge of the face, so the hair always frames it."],
+          images: [
+            // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
+          ],
+          link: "https://oppr.org/s/LETL5o8s",
+          linkLabel: "View on OpenProcessing",
+        },
+        {
+          title: "What Time Is It Really?",
+          year: "2026",
+          description: "An exploration into our perception of time",
+          tags: ["p5.js", "OpenProcessing"],
+          embed: "https://openprocessing.org/sketch/3023331/embed/?plusEmbedHash=20ba8ca3&userID=608381&plusEmbedTitle=true&show=sketch",
+          embedRatio: "1 / 1",
+          cover: "img/coding/time.jpg",
+          body: [ "Whenever I sleep in, my whole day feels shifted, like my body clock is running a few hours behind the real one. This sketch puts that feeling on screen. You enter the time you woke up, and it compares that to an 'ideal' wake-up time of 7:30 AM. It then subtracts the difference from the current time and shows you what time it feels like.",
+                  "The reaction changes depending on how late you got up. If you're on time or early, calm 😌 and ✨ emojis pulse gently around the clock. Up to two hours late, 🤔 emojis drift around the screen. More than two hours late, 😬 emojis flash in and out at random. Behind all three, the background keeps cycling through colors and the clock pulses in the middle.",
+                  "Built in p5.js. The background uses HSB color mode so the hue can loop continuously. The waving heading sizes each letter using a sine wave offset by its position in the line. The time math converts everything to minutes since midnight and wraps around 24 hours, so the perceived time stays correct when it crosses midnight."
+                ],
+          images: [
+            // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
+          ],
+          link: "https://oppr.org/s/17Cs1bBa",
+          linkLabel: "View on OpenProcessing",
+        },
+        {
+          title: "Exquisite Cadaver",
+          year: "2026",
+          description: "A group exquisite corpse in p5.js. Each of us drew one part of the body, then we stitched them into one figure",          tags: ["p5.js", "OpenProcessing"],
+          embed: "https://openprocessing.org/sketch/3031171/embed/?plusEmbedHash=a2567d34&userID=608381&plusEmbedTitle=true&show=sketch",
+          embedRatio: "1 / 1",
+          cover: "img/coding/cadaver.jpg", // card image, e.g. "img/coding-sketch.jpg"
+          body: ["An exquisite corpse in p5.js, made with Anirudh Yanambaka and Ferril Parambil. Each of us drew one part of the body separately: I made the head, Anirudh made the torso and Ferril made the legs. We then stacked them into a single 400 × 600 canvas. Each part is clipped to its own band of the canvas, and the bands overlap slightly so the body joins up at the neck and waist.",
+                "Head (Kyra): a drawing that builds itself up out of dots. Every frame, the sketch samples random pixels from the original image and draws a dot wherever the image is dark, in whatever color you choose with the color picker. The dots never get erased, so the face slowly fills in, and switching colors partway through layers new colors over the old ones.",
+                "Torso (Anirudh Yanambaka): a bear-cyborg, with fur and claws on one half and armor plating and a glowing chest reactor on the other. Its arm cannon follows your mouse, and clicking fires a laser that stretches out to the cursor, flashes and fades.",
+                "Legs (Ferril Parambil): Yelena, a ballerina in a ball and chain, dancing to The Nutcracker. On her own she pirouettes, with her skirt spinning and her raised leg circling the standing one. Press and hold in the bottom third of the canvas and she bends into a plié; let go and she jumps. The chain is simulated with physics, so it swings, drags and settles on the floor as she moves."
+                ],
+          images: [
+            // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
+          ],
+          link: "https://oppr.org/s/WYuAKYfW",
+          linkLabel: "View on OpenProcessing",
+        },
+        {
+          title: "LED Board for Mirror Selfie",
+          year: "2026",
+          description: "A glowing LED sign that only reads the right way in a mirror",          
+          embed: "https://openprocessing.org/sketch/3032826/embed/?plusEmbedHash=fc3a4f0c&userID=608381&plusEmbedTitle=true&show=sketch",
+          embedRatio: "1 / 1",
+          cover: "img/coding/mirrorselfie.jpg", // card image, e.g. "img/coding-sketch.jpg"
+          body: ["Type in the box and the sign updates live. Words wrap at ten characters per line, words that are too long get split, and the dots shrink to fit so longer messages always stay on the canvas.",
+            "When I take a mirror selfie, any text in the shot comes out backwards: shirts, signs, the back of my phone case. This sketch turns that into the whole point. It's a yellow LED sign that writes out whatever you type, but mirrored, so it reads correctly only when you hold it up to a mirror or see it in a mirror selfie.", 
+            "Each letter is a 5 × 7 grid of 'bulbs', hand-coded as rows of 1s and 0s that say which lights turn on. Every bulb position is flipped horizontally across the canvas, which reverses the whole message, letters included. Lit bulbs are drawn as three stacked circles of increasing brightness to fake a soft glow, and the unlit ones stay dimly visible like a real sign.",
+            ],
+          images: [
+            // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
+          ],
+          link: "https://oppr.org/s/K91Ep4aX",
+          linkLabel: "View on OpenProcessing",
+        },
+        {
+          title: "How Much Do I walk?",
+          year: "2026",
+          description: "A week of my life in step counts, as an interactive fall calendar",          embed: "https://openprocessing.org/sketch/3042951/embed/?plusEmbedHash=848d8998&userID=608381&plusEmbedTitle=true&show=sketch",
+          embedRatio: "1 / 1",
+          cover: "img/coding/walk.jpg", // card image, e.g. "img/coding-sketch.jpg"
+          body: ["A data diary of one week in October, from Friday the 16th to Thursday the 22nd. I tracked my steps every day and wrote a short note about what I did. This sketch turns that into a small calendar you can click through.",
+            "Each day is a circle in the October grid. Hover over a date and it lights up gold; click it to see how many steps I walked that day, along with a note explaining the number. Some days were 14,000 steps of bead hunting and shoe sales; others were 3,500 steps of working at home (again).",
+            "Built in p5.js with an autumn palette of burnt orange, terracotta, harvest gold and chocolate brown. The steps, dates and notes are stored in matching arrays, and each date's position on the grid is worked out from its day of the month."
+            ],
+          images: [
+            // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
+          ],
+          link: "https://oppr.org/s/7NzXTrqO",
+          linkLabel: "View on OpenProcessing",
+        },
+      ],
+    },
+  ],
+};
+
+/* =========================================================
+   2. THE TRAIN: you shouldn't need to edit below here
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const P = PORTFOLIO;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const ABOUT = {
+    id: "about",
+    color: P.about.color,
+    title: "About Me",
+    short: "About Me",
+  };
+  const SECTIONS = [ABOUT, ...P.lines];
+
+  // Every project gets an id for its own address, e.g. #/coding/assignment-1
+  const slugify = (t) => String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  P.lines.forEach((line) => {
+    const used = new Set();
+    line.projects.forEach((p, n) => {
+      let id = slugify(p.id || p.title) || `project-${n + 1}`;
+      while (used.has(id)) id += "-2";
+      used.add(id);
+      p._id = id;
+    });
+  });
+  const imgSrc = (img) => (Array.isArray(img) ? imgSrc(img[0]) : typeof img === "string" ? img : img && img.src) || "";
+
+  const BY_ID = Object.fromEntries(SECTIONS.map((s) => [s.id, s]));
+  const LINE_COLORS = P.lines.map((l) => l.color);
+
+
+  // DOM
+  const viewport = $("#track-viewport");
+  const train = $("#train");
+  const interior = $("#interior");
+  const scene = $("#interior-scene");
+  const iBody = $("#interior-body");
+  const closeBtn = $("#close-interior");
+  const tickerEl = $("#ticker");
+  const srAnnouncer = $("#sr-announcer");
+
+  // "*word*" -> <em>word</em>, after escaping
+  const starItalics = (t) => esc(t).replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+  /* ---------- Templates ---------- */
+  let svgCount = 0;
+  // crop: "full" for the About portrait, "window" for a head-and-shoulders crop in the cab window
+  function conductorArt(crop = "full") {
+    const c = P.conductor;
+    const label = `Portrait of ${P.name} as the train conductor`;
+    if (c.image) return `<img src="${esc(c.image)}" alt="${esc(label)}">`;
+
+    const id = `rim${++svgCount}`;
+    // Side-profile silhouette facing left (the way the train is heading)
+    const style = c.hairStyle === "long" || c.hairStyle === "short" ? c.hairStyle : "ponytail";
+    const body = `
+      <path d="M 94 222 C 94 212 96 204 95 196 C 94 188 88 183 86 175 C 84 166 88 158 94 153 C 100 149 106 147 107 140
+               C 107 133 105 127 104 121 C 100 117 92 114 85 112 C 80 110 77 106 77 101
+               C 75 100 74 98 76 97 C 74 95 74 93 77 91 C 73 90 70 87 70 84
+               C 71 80 76 74 78 70 C 77 66 78 60 82 54 C 88 38 100 30 114 30
+               C 132 30 148 40 154 56 C 158 70 154 84 146 96 C 141 104 139 112 140 121
+               C 142 132 148 141 153 147 C 157 155 157 172 155 186 C 153 200 152 212 154 222 Z"/>`;
+    const hair = {
+      ponytail: `<path d="M 148 54 C 158 47 169 51 171 61 C 185 79 189 106 185 132 C 182 156 187 176 181 199
+                          C 179 208 173 216 168 220 C 166 210 164 203 162 194 C 158 174 162 154 160 134
+                          C 158 114 162 92 156 74 C 154 66 151 60 148 54 Z"/>`,
+      long: `<path d="M 114 30 C 140 29 160 46 160 72 C 162 110 156 150 164 198 C 154 206 142 202 136 192
+                      C 136 162 132 136 134 116 C 142 100 154 84 150 64 C 146 48 132 36 114 30 Z"/>`,
+      short: "",
+    }[style];
+    const cap = c.cap === false ? "" : `
+      <path d="M 80 55 L 86 31 Q 116 21 151 32 L 150 54 Z"/>
+      <path d="M 84 53 Q 67 53 57 60 Q 72 63 89 57 Z"/>`;
+    const figure = `${hair}${body}${cap}`;
+    return `
+    <svg viewBox="${crop === "window" ? "20 10 180 178" : "20 6 180 170"}" role="img" aria-label="${esc(label)}" preserveAspectRatio="${crop === "window" ? "xMidYMax meet" : "xMidYMax slice"}">
+      <defs>
+        <linearGradient id="${id}f" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${crop === "window" ? 134 : 132}" y2="${crop === "window" ? 192 : 172}">
+          <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+        </linearGradient>
+        <mask id="${id}m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="320"><rect x="-50" y="-50" width="300" height="320" fill="url(#${id}f)"/></mask>
+        <linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#f4a3dc" stop-opacity=".95"/>
+          <stop offset=".45" stop-color="#f4a3dc" stop-opacity="0"/>
+          <stop offset=".6" stop-color="#2ec4d6" stop-opacity="0"/>
+          <stop offset="1" stop-color="#2ec4d6" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+      <g mask="url(#${id}m)"><g class="c-breathe">
+        <g fill="none" stroke="url(#${id})" stroke-width="5" stroke-linejoin="round">${figure}</g>
+        <g class="c-fig">${figure}</g>
+        ${c.cap === false ? "" : `<rect class="c-tie" x="92" y="36" width="9" height="6" rx="1"/>`}
+        ${style === "ponytail" ? `<path class="c-lapel" d="M 168 74 C 180 100 174 134 178 164 M 163 86 C 169 116 165 146 171 178"/>` : ""}
+        ${style === "long" ? `<path class="c-lapel" d="M 150 84 C 154 120 150 156 156 190 M 142 100 C 144 130 141 160 146 186"/>` : ""}
+        ${c.glasses ? `<path class="c-lens" d="M 76 70 L 90 70 L 106 68"/>` : ""}
+      </g></g>
+    </svg>`;
+  }
+
+  // The roof: a flat top with rounded shoulders, built from thin angled strips (CSS can't bend a surface)
+  const DEPTH = 17;   // car depth, in em (keep in step with .end in style.css)
+  const ROUND = 3.6;  // radius of the roof's rounded shoulders, in em (keep in step with .end in style.css)
+  const ROOF_HTML = (() => {
+    const pts = [];
+    const N = 9;
+    for (let k = 0; k <= N; k++) {               // near shoulder, rising from the side
+      const t = (k / N) * Math.PI / 2;
+      pts.push([-ROUND * Math.sin(t), -ROUND + ROUND * Math.cos(t)]);
+    }
+    for (let k = 0; k <= N; k++) {               // far shoulder, back down
+      const t = Math.PI / 2 + (k / N) * Math.PI / 2;
+      pts.push([-ROUND * Math.sin(t), -(DEPTH - ROUND) + ROUND * Math.cos(t)]);
+    }
+    let html = "";
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [y0, z0] = pts[i];
+      const [y1, z1] = pts[i + 1];
+      const dy = y1 - y0, dz = z1 - z0;
+      const len = Math.hypot(dy, dz);
+      if (len < 0.01) continue;
+      const ang = (Math.atan2(dz, dy) * 180) / Math.PI;
+      const up = Math.min(1, Math.abs(dz) / len);        // 1 = facing straight up
+      const light = (0.52 + 0.3 * Math.pow(up, 0.8)).toFixed(3);
+      html += `<span class="roof-s" style="height:${(len + 0.05).toFixed(3)}em;--l:${light};transform:translate3d(0,${y0.toFixed(3)}em,${z0.toFixed(3)}em) rotateX(${ang.toFixed(2)}deg)"></span>`;
+    }
+    return html;
+  })();
+
+  const doorHTML = () => `<span class="door"><span class="leaf l"></span><span class="leaf r"></span></span>`;
+
+  function carHTML(s, i) {
+    const isCab = s.id === "about";
+    const row = isCab
+      ? `<span class="cab-window">${conductorArt("window")}</span>${doorHTML()}<span class="win"></span>${doorHTML()}<span class="win"></span>${doorHTML()}<span class="win"></span>`
+      : `<span class="win"></span>${doorHTML()}<span class="win"></span>${doorHTML()}<span class="win"></span>${doorHTML()}<span class="win"></span>`;
+    const label = isCab
+      ? `About me: meet the conductor, ${P.name}`
+      : `${s.title} car, ${s.projects.length} project${s.projects.length === 1 ? "" : "s"}`;
+
+    return `
+      <div class="car-slot" role="listitem" data-id="${esc(s.id)}">
+        <button type="button" class="car${isCab ? " car--cab" : ""}" data-open="${esc(s.id)}"
+                style="--line:${esc(s.color)}" aria-label="${esc(label)}">
+          <span class="roof" aria-hidden="true">${ROOF_HTML}</span>
+          <span class="face end${isCab ? " end--cab" : ""}">${isCab
+            ? `<span class="cab-face">
+                 <span class="cab-sign" aria-hidden="true">${esc(P.about.letter || P.name.charAt(0))}</span>
+                 <span class="side-window"></span>
+                 <span class="cab-door"></span>
+                 <span class="windshield"></span>
+                 <span class="lamp red l"></span><span class="lamp white l"></span>
+                 <span class="lamp white r"></span><span class="lamp red r"></span>
+               </span>`
+            : `<span class="end-door"></span>`}</span>
+          <span class="led-sign">${esc(s.short || s.title)}</span>
+          <span class="stripe"></span>
+          <span class="car-row">${row}</span>
+          <span class="bogies"><i></i><i></i></span>
+        </button>
+        ${isCab ? `<span class="speech" aria-hidden="true">${esc(P.conductor.greeting)}</span>` : ""}
+      </div>`;
+  }
+
+  function adCard(p, s, n) {
+    const cover = p.cover || p.image || imgSrc((p.images || [])[0]);
+    let media;
+    if (cover) {
+      media = `<img src="${esc(cover)}" alt="" loading="lazy">`;
+    } else {
+      media = `<div class="ad-ph" aria-hidden="true"></div>`;
+    }
+    const imgCount = (p.images || []).length;
+    const badge = p.embed
+      ? `<span class="ad-badge"><span class="live-dot"></span>Live sketch</span>`
+      : imgCount > 1 ? `<span class="ad-badge">${imgCount} images</span>` : "";
+    const tags = p.tags && p.tags.length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+    return `
+      <article class="ad-card">
+        <div class="ad-media">${media}${badge}</div>
+        <div class="ad-body">
+          <p class="ad-meta">${esc([p.year, s.title].filter(Boolean).join(" · "))}</p>
+          <h3><button type="button" class="ad-open" data-project="${esc(s.id)}/${esc(p._id)}">${esc(p.title)}</button></h3>
+          <p class="ad-desc">${esc(p.description)}</p>
+          ${tags}
+          <span class="ad-more" aria-hidden="true">Open project <span>&rarr;</span></span>
+        </div>
+      </article>`;
+  }
+
+  // Any YouTube link (watch, youtu.be, shorts, or an embed link) becomes the embeddable version,
+  // because YouTube refuses to show its normal pages inside another website
+  function embedURL(url) {
+    const m = String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+    if (!m) return url;
+    const t = String(url).match(/[?&](?:t|start)=(\d+)/);
+    return `https://www.youtube.com/embed/${m[1]}?rel=0${t ? `&start=${t[1]}` : ""}`;
+  }
+
+  // The project window's contents
+  function projectContent(p) {
+    const parts = [];
+    // the video/sketch (or cover photo) at the top of the window
+    let media = "";
+    if (p.embed) {
+      media = `<div class="pp-embed" style="aspect-ratio:${esc(p.embedRatio || "16 / 10")}">
+        <iframe src="${esc(embedURL(p.embed))}" title="${esc(p.title)}" allow="fullscreen; autoplay; camera; microphone; accelerometer; gyroscope; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>`;
+    } else if ((p.cover || p.image) && !(p.images || []).length) {
+      media = `<figure class="pp-fig"><img src="${esc(p.cover || p.image)}" alt="${esc(p.imageAlt || p.title)}"></figure>`;
+    }
+    if (!p.textFirst) parts.push(media);   // textFirst: true puts the writing above the video
+    const body = Array.isArray(p.body) ? p.body : p.body ? [p.body] : [p.description];
+    parts.push(`<div class="pp-text">${body.filter(Boolean).map((t) => `<p>${starItalics(t)}</p>`).join("")}</div>`);
+    if (p.tags && p.tags.length) parts.push(`<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`);
+    if (p.textFirst) parts.push(media);
+    const figure = (img) => {
+      const o = typeof img === "string" ? { src: img } : img;
+      if (!o || !o.src) return "";
+      return `<figure class="pp-fig">
+        <img src="${esc(o.src)}" alt="${esc(o.alt || o.caption || p.title)}" loading="lazy" onload="this.parentNode.style.setProperty('--r', this.naturalWidth / this.naturalHeight)">
+        ${o.caption ? `<figcaption>${esc(o.caption)}</figcaption>` : ""}
+      </figure>`;
+    };
+    (p.images || []).forEach((img) => {
+      // a list inside the list = one row of photos side by side
+      if (Array.isArray(img)) parts.push(`<div class="pp-row">${img.map(figure).join("")}</div>`);
+      else parts.push(figure(img));
+    });
+    return parts.join("");
+  }
+
+  function lineContent(s) {
+    const n = s.projects.length;
+    return `
+      <p class="section-kicker">${n} project${n === 1 ? "" : "s"} on board</p>
+      <div class="ad-grid">${s.projects.map((p, n) => adCard(p, s, n)).join("")}</div>`;
+  }
+
+  function aboutContent() {
+    const a = P.about;
+    const color = (i) => LINE_COLORS[i % LINE_COLORS.length] || "#808183";
+    return `
+      <div class="about-layout">
+        <figure class="about-portrait">
+                    <div class="portrait-window">${P.conductor.photo ? `<img src="${esc(P.conductor.photo)}" alt="Portrait of ${esc(P.name)}">` : conductorArt()}</div>
+          <figcaption>
+            <span class="plate-label">Conductor</span>
+            <strong>${esc(P.name)}</strong>
+            <span class="plate-role">${esc(P.role)}</span>
+          </figcaption>
+        </figure>
+        <div class="about-text">
+          <h3 class="about-hello">${starItalics(a.heading)}</h3>
+          ${a.bio.map((t) => `<p>${esc(t)}</p>`).join("")}
+
+          <h4 class="service-h">Quick facts</h4>
+          <dl class="facts">
+            ${a.facts.map((f, i) => `<div style="--c:${color(i)}"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}
+          </dl>
+
+          <h4 class="service-h">Skills</h4>
+          <ul class="skills">
+            ${a.skills.map((s) => `<li>${esc(s)}</li>`).join("")}
+          </ul>
+
+          <h4 class="service-h">Get in touch</h4>
+          <div class="exits">
+            ${a.links.map((l) => {
+              const external = /^https?:/i.test(l.href);
+              return `<a class="exit-sign" href="${esc(l.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)} <span aria-hidden="true">&#8599;</span></a>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function walkNav(s) {
+    const i = SECTIONS.indexOf(s);
+    const prev = SECTIONS[i - 1];
+    const next = SECTIONS[i + 1];
+    const btn = (t, dir) =>
+      `<button type="button" class="walk-btn" data-walk="${esc(t.id)}">
+         ${dir < 0 ? '<span aria-hidden="true">&larr;</span>' : ""}
+         <span class="dot" style="--c:${esc(t.color)}"></span><span class="walk-label">${esc(t.short || t.title)}</span>
+         ${dir > 0 ? '<span aria-hidden="true">&rarr;</span>' : ""}
+       </button>`;
+    return `${prev ? btn(prev, -1) : "<span></span>"}${next ? btn(next, 1) : "<span></span>"}`;
+  }
+
+  /* ---------- Initial render ---------- */
+  document.title = `${P.name}: ${P.role}`;
+  $("#hero-title").textContent = P.name;
+  $("#hero-sub").textContent = P.role;
+  const contact = P.about.links.find((l) => /^mailto:/i.test(l.href)) || P.about.links[0];
+  if (contact) $("#contact-link").href = contact.href;
+  train.innerHTML = SECTIONS.map(carHTML).join("") + `<div class="train-bed" aria-hidden="true"></div>`;
+  $("#car-total").textContent = String(SECTIONS.length).padStart(2, "0");
+  $("#progress-track").innerHTML = SECTIONS.map(
+    (s) => `<button type="button" data-goto="${esc(s.id)}" style="--c:${esc(s.color)}" aria-label="Go to the ${esc(s.title)} car"></button>`
+  ).join("");
+
+  const slots = $$(".car-slot", train);
+  const bed = $(".train-bed", train);
+  const carEl = (id) => $(`.car-slot[data-id="${CSS.escape(id)}"] .car`, train);
+
+  /* ---------- PA ticker ---------- */
+  const IDLE = [
+    `Welcome aboard the ${P.name} portfolio line.`,
+    "Tap any car to step inside.",
+    "Your conductor is in the first car. Say hi!",
+    "Use the arrows or your arrow keys to walk the platform.",
+    "Please stand clear of the closing doors.",
+  ];
+  let typeTimer = null;
+  let lastAnnounce = 0;
+  let idleIndex = 0;
+
+  function announce(text) {
+    lastAnnounce = Date.now();
+    srAnnouncer.textContent = text;
+    clearInterval(typeTimer);
+    if (reduceMotion) { tickerEl.textContent = text; return; }
+    let i = 0;
+    tickerEl.textContent = "";
+    typeTimer = setInterval(() => {
+      tickerEl.textContent = text.slice(0, ++i);
+      if (i >= text.length) clearInterval(typeTimer);
+    }, 28);
+  }
+  setInterval(() => {
+    if (!currentId && Date.now() - lastAnnounce > 7000) {
+      idleIndex = (idleIndex + 1) % IDLE.length;
+      announce(IDLE[idleIndex]);
+    }
+  }, 8000);
+
+  /* ---------- Platform navigation ----------
+     The train is a flat plane turned in 3D, so it runs diagonally into the screen:
+     the cab is closest to you and the other cars recede into the distance.
+     `pos` is the point along the train (in px) shown at the centre of the screen;
+     scrolling, dragging and the arrow buttons move the train along its own track. */
+  let currentCar = SECTIONS[0].id;
+  let pos = 0;
+  const angle = () => (window.innerWidth < 640 ? 28 : 40); // degrees the train is turned
+  const centers = () => slots.map((s) => s.offsetLeft + s.offsetWidth / 2);
+  const carW = () => slots[0].offsetWidth;
+  const minPos = () => centers()[0];
+  const maxPos = () => centers()[slots.length - 1];
+  const clampPos = (x) => Math.max(minPos(), Math.min(maxPos(), x));
+
+  function render() {
+    train.style.transform = `rotateX(-11deg) rotateY(${angle()}deg) translateX(${-pos}px)`;
+    // The ground only spans from just before the nearest visible car into the distance
+    // (anything closer would end up behind the camera)
+    bed.style.left = `${pos - carW() * 1.3}px`;
+    bed.style.width = `${carW() * 7}px`;
+    updateCurrent();
+  }
+
+  function goTo(id, focus = false) {
+    const i = SECTIONS.findIndex((s) => s.id === id);
+    if (i < 0) return;
+    if (focus) slots[i].querySelector(".car").focus({ preventScroll: true });
+    glideTo(centers()[i]);
+  }
+
+  function step(dir) {
+    const i = SECTIONS.findIndex((s) => s.id === currentCar);
+    const next = SECTIONS[Math.max(0, Math.min(SECTIONS.length - 1, i + dir))];
+    goTo(next.id, true);
+  }
+
+  function updateCurrent() {
+    const cs = centers();
+    const w = carW();
+    let best = 0;
+    let bestDist = Infinity;
+    cs.forEach((c, i) => {
+      const off = (c - pos) / w; // in car lengths; negative = closer to you
+      // Slide each car's chrome reflection as it moves
+      slots[i].firstElementChild.style.setProperty("--sx", (off * 0.5).toFixed(3));
+      // Cars that pass you fade out before they get too close to the camera
+      const vis = off < -1.15 ? Math.max(0, 1 - (-1.15 - off) / 0.35) : 1;
+      slots[i].style.opacity = vis.toFixed(3);
+      slots[i].style.visibility = vis <= 0 ? "hidden" : "";
+      const d = Math.abs(c - pos);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    currentCar = SECTIONS[best].id;
+    slots.forEach((s, i) => s.classList.toggle("is-current", i === best));
+    $("#car-index").textContent = String(best + 1).padStart(2, "0");
+    $("#car-name").textContent = SECTIONS[best].title;
+    $$("#progress-track button").forEach((b, i) => b.classList.toggle("is-current", i === best));
+    $("#prev-car").disabled = best === 0;
+    $("#next-car").disabled = best === SECTIONS.length - 1;
+    if (arrived && Math.abs(pos - minPos()) > 60) swipeHint.classList.add("seen");
+  }
+  window.addEventListener("resize", () => { pos = clampPos(pos); render(); });
+
+  /* ---------- Smooth movement along the track ---------- */
+  let glideTarget = null;
+  let glideRaf = 0;
+  function glideFrame() {
+    const d = glideTarget - pos;
+    if (Math.abs(d) < 0.4) {
+      pos = glideTarget;
+      stopGlide();
+      render();
+      return;
+    }
+    pos += d * 0.12;
+    render();
+    glideRaf = requestAnimationFrame(glideFrame);
+  }
+  function glideTo(x) {
+    glideTarget = clampPos(x);
+    if (reduceMotion) { pos = glideTarget; stopGlide(); render(); return; }
+    if (!glideRaf) glideRaf = requestAnimationFrame(glideFrame);
+  }
+  function stopGlide() {
+    cancelAnimationFrame(glideRaf);
+    glideRaf = 0;
+    glideTarget = null;
+  }
+
+  // Mouse wheel and trackpad move the train along its track
+  viewport.addEventListener("wheel", (e) => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const from = glideTarget ?? pos;
+    if ((d < 0 && from <= minPos() + 0.5) || (d > 0 && from >= maxPos() - 0.5)) return; // at an end: let the page scroll
+    e.preventDefault();
+    glideTo(from + (e.deltaMode === 1 ? d * 32 : d) * 1.6);
+  }, { passive: false });
+
+  const swipeHint = $("#swipe-hint");
+
+  // Drag (mouse) or swipe (touch) along the train, with momentum when you let go
+  let drag = null;
+  let suppressClick = false;
+  const dragScale = () => 1.25 / Math.cos((angle() * Math.PI) / 180); // screen px -> px along the angled train
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !arrived) return;
+    stopGlide();
+    drag = { id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, start: pos, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      if (drag.type !== "mouse" && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical swipe: let the page scroll
+      drag.moved = true;
+      viewport.classList.add("dragging");
+    }
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastT);
+    drag.v = 0.8 * ((e.clientX - drag.lastX) / dt) + 0.2 * drag.v; // px per ms, smoothed
+    drag.lastX = e.clientX;
+    drag.lastT = now;
+    pos = clampPos(drag.start - dx * dragScale());
+    render();
+  });
+  function endDrag() {
+    if (!drag) return;
+    if (drag.moved) {
+      suppressClick = true;
+      viewport.classList.remove("dragging");
+      const fresh = performance.now() - drag.lastT < 80; // still moving when released
+      if (fresh && Math.abs(drag.v) > 0.05) {
+        const fling = Math.max(-900, Math.min(900, drag.v * 320 * dragScale()));
+        glideTo(pos - fling);
+      }
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+    drag = null;
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", () => { if (drag) viewport.classList.remove("dragging"); drag = null; });
+  viewport.addEventListener("click", (e) => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  // Tabbing to a car brings it to the centre (and stops the browser from scrolling the box itself)
+  viewport.addEventListener("focusin", (e) => {
+    const slot = e.target.closest(".car-slot");
+    if (slot && arrived) goTo(slot.dataset.id);
+  });
+  viewport.addEventListener("scroll", () => { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
+
+  $("#prev-car").addEventListener("click", () => step(-1));
+  $("#next-car").addEventListener("click", () => step(1));
+
+  /* ---------- Boarding: open / close a car ---------- */
+  let currentId = null;
+  let busy = false;
+  let openedByClick = false;
+  let currentProject = null;      // "lineId/projectId" while a project window is open
+  let projectByClick = false;
+  const panel = $("#project-panel");
+  const ppClose = $("#pp-close");
+
+  function fillInterior(s) {
+    const i = SECTIONS.indexOf(s);
+    const next = SECTIONS[(i + 1) % SECTIONS.length];
+    interior.style.setProperty("--line", s.color);
+    $("#interior-kicker").textContent = s.id === "about"
+      ? "Car 01 · The conductor's cab"
+      : `Car ${String(i + 1).padStart(2, "0")} of ${String(SECTIONS.length).padStart(2, "0")}`;
+    $("#interior-title").textContent = s.title;
+    const led = `${s.id === "about" ? `Meet your conductor, ${P.name}` : s.title}  •  Next car: ${next.title}  •  Stand clear of the closing doors, please  •  `;
+    // Repeat the message so it always fills even very wide screens, then loop it seamlessly
+    const half = led.repeat(Math.max(4, Math.ceil(420 / led.length)));
+    const track = $("#led-track");
+    track.textContent = half + half;
+    track.style.animationDuration = `${Math.round(half.length * 0.2)}s`; // same speed for any message length
+    iBody.innerHTML = s.id === "about" ? aboutContent() : lineContent(s);
+    $("#interior-nav").innerHTML = walkNav(s);
+    scene.scrollTop = 0;
+  }
+
+  function boardingMessage(s) {
+    return s.id === "about"
+      ? `Now meeting your conductor, ${P.name}.`
+      : `Now boarding: ${s.title}. ${s.projects.length} projects on board.`;
+  }
+
+  async function show(id) {
+    const s = BY_ID[id];
+    if (!s || currentId === id) return;
+
+    // Already inside: walk through to the next car
+    if (currentId) {
+      hideProject();
+      currentId = id;
+      fillInterior(s);
+      iBody.classList.remove("swap");
+      void iBody.offsetWidth;
+      iBody.classList.add("swap");
+      $$(".car.doors-open", train).forEach((c) => c.classList.remove("doors-open"));
+      carEl(id).classList.add("doors-open");
+      goTo(id);
+        announce(boardingMessage(s));
+      closeBtn.focus({ preventScroll: true });
+      return;
+    }
+
+    if (busy) return;
+    busy = true;
+    goTo(id);
+    carEl(id).classList.add("doors-open");
+    announce(boardingMessage(s));
+    await wait(reduceMotion ? 0 : 600);
+
+    fillInterior(s);
+    interior.hidden = false;
+    document.body.classList.add("no-scroll");
+    void interior.offsetWidth; // so the doors animate open
+    interior.classList.add("open");
+    currentId = id;
+    closeBtn.focus({ preventScroll: true });
+    busy = false;
+  }
+
+  async function hide() {
+    if (!currentId || busy) return;
+    busy = true;
+    const leaving = currentId;
+    hideProject();
+    interior.classList.remove("open");
+    announce("Stand clear of the closing doors, please.");
+    await wait(reduceMotion ? 0 : 750);
+
+    interior.hidden = true;
+    document.body.classList.remove("no-scroll");
+    await wait(reduceMotion ? 0 : 150);
+    $$(".car.doors-open", train).forEach((c) => c.classList.remove("doors-open"));
+    currentId = null;
+    busy = false;
+    const car = carEl(leaving);
+    if (car) car.focus({ preventScroll: true });
+  }
+
+  /* ---------- Project window ---------- */
+  function findProject(lineId, pid) {
+    const line = BY_ID[lineId];
+    if (!line || !line.projects) return null;
+    const i = line.projects.findIndex((p) => p._id === pid);
+    return i < 0 ? null : { line, p: line.projects[i], i };
+  }
+
+  function showProject(lineId, pid) {
+    const found = findProject(lineId, pid);
+    if (!found) return;
+    const { line, p, i } = found;
+    const key = `${lineId}/${pid}`;
+    if (currentProject === key) return;
+    currentProject = key;
+    panel.style.setProperty("--line", line.color);
+    $("#pp-meta").textContent = [p.year, line.title].filter(Boolean).join(" · ");
+    $("#pp-title").textContent = p.title;
+    $("#pp-content").innerHTML = projectContent(p);
+    const prev = line.projects[i - 1];
+    const next = line.projects[i + 1];
+    const pbtn = (t, dir) => `<button type="button" class="walk-btn" data-project-swap="${esc(line.id)}/${esc(t._id)}">
+        ${dir < 0 ? '<span aria-hidden="true">&larr;</span> ' : ""}<span class="walk-label">${esc(t.title)}</span>${dir > 0 ? ' <span aria-hidden="true">&rarr;</span>' : ""}</button>`;
+    $("#pp-foot").innerHTML = `
+      <div class="pp-pn">${prev ? pbtn(prev, -1) : ""}</div>
+      ${p.link ? `<a class="exit-sign" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "View original")} <span aria-hidden="true">&#8599;</span></a>` : "<span></span>"}
+      <div class="pp-pn right">${next ? pbtn(next, 1) : ""}</div>`;
+    $(".pp-content", panel).scrollTop = 0;
+    if (panel.hidden) {
+      panel.hidden = false;
+      void panel.offsetWidth;
+      panel.classList.add("open");
+    }
+    ppClose.focus({ preventScroll: true });
+    announce(`Now viewing: ${p.title}.`);
+  }
+
+  function hideProject() {
+    if (!currentProject) return;
+    const key = currentProject;
+    currentProject = null;
+    panel.classList.remove("open");
+    panel.hidden = true;
+    $("#pp-content").innerHTML = ""; // removes the embed so the sketch stops running
+    const card = $(`.ad-open[data-project="${CSS.escape(key)}"]`, iBody);
+    if (card) card.focus({ preventScroll: true });
+  }
+
+  function requestProject(key) {
+    projectByClick = true;
+    location.hash = `/${key}`; // hashchange -> route() -> showProject()
+  }
+
+  function requestCloseProject() {
+    if (projectByClick) {
+      projectByClick = false;
+      history.back(); // back to #/line -> route() -> hideProject()
+    } else {
+      history.replaceState(null, "", `#/${currentProject.split("/")[0]}`);
+      hideProject();
+    }
+  }
+
+  // URL routing: #/about, #/coding, #/coding/assignment-1 ... so every car and project has a shareable link
+  async function route() {
+    const [id, pid] = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+    if (!id) { hideProject(); if (currentId) hide(); return; }
+    if (!BY_ID[id]) return;
+    if (currentId !== id) await show(id);
+    if (pid) showProject(id, pid);
+    else hideProject();
+  }
+  window.addEventListener("hashchange", route);
+
+  function requestOpen(id) {
+    if (busy) return;
+    if (currentId) {
+      history.replaceState(null, "", `#/${id}`);
+      show(id);
+      return;
+    }
+    openedByClick = true;
+    if (location.hash === `#/${id}`) show(id);
+    else location.hash = `/${id}`;
+  }
+
+  function requestClose() {
+    if (openedByClick) {
+      openedByClick = false;
+      history.back(); // hashchange -> hide()
+    } else {
+      history.replaceState(null, "", location.pathname + location.search);
+      hide();
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const proj = e.target.closest("[data-project]");
+    if (proj) { requestProject(proj.dataset.project); return; }
+    const swap = e.target.closest("[data-project-swap]");
+    if (swap) {
+      history.replaceState(null, "", `#/${swap.dataset.projectSwap}`);
+      const [l, pid] = swap.dataset.projectSwap.split("/");
+      showProject(l, pid);
+      return;
+    }
+    if (e.target.closest("[data-close-project]")) { requestCloseProject(); return; }
+    const opener = e.target.closest("[data-open]");
+    if (opener) { e.preventDefault(); requestOpen(opener.dataset.open); return; }
+    const walker = e.target.closest("[data-walk]");
+    if (walker) { requestOpen(walker.dataset.walk); return; }
+    const scroller = e.target.closest("[data-scroll]");
+    if (scroller) {
+      e.preventDefault();
+      document.getElementById(scroller.dataset.scroll).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      return;
+    }
+    const goto = e.target.closest("[data-goto]");
+    if (goto) goTo(goto.dataset.goto, true);
+  });
+  closeBtn.addEventListener("click", requestClose);
+  ppClose.addEventListener("click", requestCloseProject);
+
+  document.addEventListener("keydown", (e) => {
+    if (currentId) {
+      if (e.key === "Escape") currentProject ? requestCloseProject() : requestClose();
+      return;
+    }
+    if (e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  // Keep keyboard focus inside the open car
+  interior.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const scope = currentProject ? panel : interior;
+    const focusables = $$('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])', scope)
+      .filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Train arrival: it pulls in from the distance toward you ---------- */
+  let arrived = false;
+  function afterArrive() {
+    if (arrived) return;
+    arrived = true;
+    train.classList.add("stopped");
+    updateCurrent();
+    announce(IDLE[0]);
+    route(); // open a car straight away if the URL has #/something
+  }
+
+  if (reduceMotion) {
+    pos = minPos();
+    render();
+    afterArrive();
+  } else {
+    const end = minPos();
+    const start = end - carW() * 4.5;
+    const t0 = performance.now();
+    const dur = 3000;
+    (function arrive(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      pos = start + (end - start) * (1 - Math.pow(1 - t, 3)); // ease out
+      render();
+      if (t < 1) requestAnimationFrame(arrive);
+      else afterArrive();
+    })(t0);
+  }
+})();

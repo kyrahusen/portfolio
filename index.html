@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Portfolio Line</title>
+  <meta name="description" content="A portfolio styled like a New York City subway train. Each car is a category of work, and the conductor is me.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to the train</a>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <nav class="pills" aria-label="Main">
+      <a href="#/about" data-open="about">About</a>
+      <a href="#work" data-scroll="work">Work</a>
+      <a href="#" id="contact-link">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title" id="hero-title">Portfolio Line</h1>
+    <p class="hero-sub" id="hero-sub"></p>
+  </section>
+
+
+  <!-- Platform + train -->
+  <main class="platform" id="work">
+    <div class="scene">
+      <div class="track-viewport" id="track-viewport" tabindex="-1">
+        <div class="train" id="train" role="list" aria-label="Train cars. Each car is a category of work."></div>
+      </div>
+      <button type="button" class="edge-btn prev" id="prev-car" aria-label="Previous car"><span aria-hidden="true">&larr;</span></button>
+      <button type="button" class="edge-btn next" id="next-car" aria-label="Next car"><span aria-hidden="true">&rarr;</span></button>
+    </div>
+
+    <div class="journey">
+      <p class="swipe-hint" id="swipe-hint">
+        <span class="nudge left" aria-hidden="true">&larr;</span>
+        <span class="hint-long">Scroll, drag or swipe to walk the train</span><span class="hint-short">Swipe to walk the train</span>
+        <span class="nudge right" aria-hidden="true">&rarr;</span>
+      </p>
+      <div class="progress">
+        <p class="car-count" aria-live="polite"><span id="car-index">01</span> / <span id="car-total">05</span> <span class="car-name" id="car-name">About Me</span></p>
+        <div class="progress-track" id="progress-track"></div>
+        <p class="board-hint">Click a car to step inside</p>
+      </div>
+    </div>
+    <noscript><p class="noscript">This train runs on JavaScript. Please enable it to board.</p></noscript>
+  </main>
+
+  <!-- PA system / announcements -->
+  <footer class="pa-system">
+    <span class="pa-label" aria-hidden="true">PA</span>
+    <div class="ticker" aria-hidden="true"><span id="ticker"></span><span class="caret"></span></div>
+    <p class="sr-only" id="sr-announcer" aria-live="polite"></p>
+  </footer>
+
+  <!-- Inside a car (opens when you board) -->
+  <div class="interior" id="interior" role="dialog" aria-modal="true" aria-labelledby="interior-title" hidden>
+    <div class="interior-scene" id="interior-scene">
+      <header class="interior-header">
+        <div class="interior-heading">
+          <p class="interior-kicker" id="interior-kicker"></p>
+          <h2 id="interior-title"></h2>
+        </div>
+        <button type="button" class="exit-btn" id="close-interior">Exit car <span aria-hidden="true">&#10005;</span></button>
+      </header>
+      <div class="led-strip" aria-hidden="true"><span class="led-track" id="led-track"></span></div>
+      <div class="interior-body" id="interior-body"></div>
+      <nav class="interior-nav" id="interior-nav" aria-label="Walk between cars"></nav>
+    </div>
+    <!-- Project window (opens when you click a project) -->
+    <div class="project-panel" id="project-panel" role="dialog" aria-modal="true" aria-labelledby="pp-title" hidden>
+      <div class="pp-backdrop" data-close-project></div>
+      <article class="pp-sheet">
+        <header class="pp-head">
+          <div class="pp-heading">
+            <p class="pp-meta" id="pp-meta"></p>
+            <h3 id="pp-title"></h3>
+          </div>
+          <button type="button" class="pp-close" id="pp-close" aria-label="Close project">&#10005;</button>
+        </header>
+        <div class="pp-content" id="pp-content"></div>
+        <footer class="pp-foot" id="pp-foot"></footer>
+      </article>
+    </div>
+
+    <div class="idoor l" aria-hidden="true"><span class="sticker">Please do not lean on door</span></div>
+    <div class="idoor r" aria-hidden="true"><span class="sticker">Please do not lean on door</span></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
