@@ -31,7 +31,7 @@ const PORTFOLIO = {
     ],
     skills: ["Photography & Videography", "Lightroom", "Premiere Pro", "Photoshop","Arduino", "Laser Cutting", "Woodworking"],
     links: [
-      { label: "Email", href: "mailto:kyrahusen@gmail.com,husek870@newschool.edu" },,
+      { label: "Email", href: "mailto:kyrahusen@gmail.com,husek870@newschool.edu" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/kyra-husen/" },
       { label: "Résumé", href: "https://drive.google.com/file/d/1k3AmHOfGWNoS3jV32wE8gAzlZ35GeeaY/view?usp=sharing" },
     ],
@@ -1126,3 +1126,19 @@ const PORTFOLIO = {
     })(t0);
   }
 })();
+
+/* Pizza rat cursor: the mouse turns to face the way you're moving it */
+(function () {
+  let lastX = null;
+  let drift = 0;
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (lastX !== null) {
+      drift = drift * 0.6 + (e.clientX - lastX);   // smooths out tiny wobbles
+      if (drift > 4) document.documentElement.classList.add("rat-right");
+      else if (drift < -4) document.documentElement.classList.remove("rat-right");
+    }
+    lastX = e.clientX;
+  }, { passive: true });
+})();
+

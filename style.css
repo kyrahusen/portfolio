@@ -15,8 +15,8 @@
 }
 
 :root {
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Bitcount Grid Double", "Instrument Serif", Georgia, serif; /* your name, car titles, project titles */
+  --sans: "Alata", system-ui, -apple-system, "Segoe UI", sans-serif; /* body text */
   --mono: "Geist Pixel Sized", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* Palette: black, pink, blue, orange */
@@ -1191,3 +1191,15 @@ a { color: inherit; }
 .pp-row .pp-fig { flex: var(--r, 1) 1 0; min-width: 0; margin: 0; }
 .pp-row .pp-fig img { width: 100%; height: auto; max-height: none; }
 @media (max-width: 640px) { .pp-row { flex-direction: column; } }
+
+/* ---------- Pizza rat cursor ----------
+   A cute mouse carrying a slice, like a classic NYC subway rat.
+   The two numbers (3 23) are the click point: the tip of the mouse's nose. */
+*, *::before, *::after {
+  cursor: url("img/cursor/pizza-mouse.svg") 3 23, url("img/cursor/pizza-mouse.png") 3 23, auto !important;
+}
+/* moving right: the same mouse, mirrored (script.js switches between the two as you move) */
+html.rat-right, html.rat-right *, html.rat-right *::before, html.rat-right *::after {
+  cursor: url("img/cursor/pizza-mouse-right.svg") 56 23, url("img/cursor/pizza-mouse-right.png") 56 23, auto !important;
+}
+
