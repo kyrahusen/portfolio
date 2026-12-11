@@ -818,7 +818,7 @@ const PORTFOLIO = {
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
     if (!drag.moved) {
-      if (Math.abs(dx) < 6) return;
+      if (Math.abs(dx) < (drag.type === "mouse" ? 10 : 6)) return; // a little wobble during a click isn't a drag
       if (drag.type !== "mouse" && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical swipe: let the page scroll
       drag.moved = true;
       viewport.classList.add("dragging");
@@ -915,7 +915,7 @@ const PORTFOLIO = {
       return;
     }
 
-    if (busy) return;
+    if (busy) { pendingOpen = id; return; }
     busy = true;
     goTo(id);
     carEl(id).classList.add("doors-open");
@@ -930,6 +930,7 @@ const PORTFOLIO = {
     currentId = id;
     closeBtn.focus({ preventScroll: true });
     busy = false;
+    flushPending();
   }
 
   async function hide() {
@@ -949,6 +950,7 @@ const PORTFOLIO = {
     busy = false;
     const car = carEl(leaving);
     if (car) car.focus({ preventScroll: true });
+    flushPending();
   }
 
   /* ---------- Project window ---------- */
@@ -1025,8 +1027,16 @@ const PORTFOLIO = {
   }
   window.addEventListener("hashchange", route);
 
+  let pendingOpen = null;          // a car clicked while doors were still moving: opened as soon as they finish
+  function flushPending() {
+    if (!pendingOpen) return;
+    const id = pendingOpen;
+    pendingOpen = null;
+    requestOpen(id);
+  }
+
   function requestOpen(id) {
-    if (busy) return;
+    if (busy) { pendingOpen = id; return; }
     if (currentId) {
       history.replaceState(null, "", `#/${id}`);
       show(id);
