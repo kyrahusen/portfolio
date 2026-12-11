@@ -169,8 +169,63 @@ const PORTFOLIO = {
       title: "Bioengineering",
       short: "Bioengineering",
       projects: [
-        { title: "Research Project", year: "2026", description: "The question you investigated, your method, and what you found. Link the paper or poster if there is one.", tags: ["Research", "Wet lab"], link: "https://example.com", image: "" },
-        { title: "Device Prototype", year: "2025", description: "A bio-device or tool you designed: the problem it solves and how far it got.", tags: ["Prototype", "CAD"], link: "https://example.com", image: "" },
+                {
+          title: "Sweat-Responsive T-Shirt",
+          year: "Spring 2026",
+          description: "A shirt that opens vents when it detects the wearer's sweat, inspired by butterfly wings.",
+          body: [
+            "As our final project for a graduate-level biomimetics class at Cornell University, my group and I prototyped a sweat-responsive shirt. It was our response to a problem we faced every day as students in Ithaca, where the weather is famously unpredictable.",
+            "The project was inspired by butterflies, which use the scales on their wings to help regulate their body temperature. Without my background in bioengineering and a class I'd taken in fluid dynamics, I wouldn't have been able to fully understand the importance of the butterfly scales and how they work.",
+            "We 3D-printed a moisture-responsive material directly onto fabric. When it gets wet, it curls, pulling open an auxetic pattern that serves as vents. The auxetic pattern was modeled after butterfly scales, so the shirt breathes when the wearer starts to sweat.",
+            "My role was to experiment with printing on fabric. Using Grasshopper to design the print paths, I varied the distance between each printed line, which changed how sensitive the material was to sweat. The printed fabric was then hand-sewn onto the auxetic pattern.",
+            "Team: Kyra Husen, Hayoung Lee, Yi Jia Liu, Juanita Londoño and Catherine Qin.",
+          ],
+          tags: ["Biomimetics", "Wearables", "3D Printing", "Grasshopper"],
+          link: "https://drive.google.com/file/d/1aiAJqA_pavVnV3bWqGqId5C339pYG9fi/view?usp=sharing",
+          linkLabel: "See the final crit presentation",
+          cover: "img/bioengineering/sweatresponsiveshirt/shirt1.jpg",
+          images: [
+            "img/bioengineering/sweatresponsiveshirt/shirt1.jpg",
+          ],
+        },        
+        {
+          title: "Biofoam",
+          year: "2025–2026",
+          description: "Developing a cellulose foam that responds to changes in humidity, for buildings that seem to breathe.",
+          body: [
+            "After a period of burnout, I realized I needed to follow my own passions more. I'd always loved watching Architectural Digest videos, so I joined the MultiMeso Lab, led by Professor Tiffany Cheng. The lab focuses on designing bioinspired and biobased materials for architecture.",
+            "The goal of this project is to develop a material that responds to changes in humidity. It's a bilayer made of an active layer and a restrictive layer. When the humidity rises, the active layer absorbs moisture and expands, but because it's attached to the restrictive layer, which doesn't expand, the whole bilayer curls instead. Applied to building surfaces, this could make a facade look as if it's breathing.",
+            "My role was to develop the active layer, which is the biofoam. I based the formulation on a published protocol by Miranda-Valdez et al. (2023): methylcellulose, cellulose fibers and water in a 1.5 : 1.5 : 97 ratio by weight, with the methylcellulose acting as a gelling agent that holds the foam together. For the cellulose fibers, I sourced excess pulp through the Syracuse Pulp & Paper Foundation. My experiments showed that softwood was ideal due to its longer fibers and greater strength.",
+            "To make the foam, I soaked and cut the pulp, dissolved the methylcellulose in warm water, then blended the two together and cast the mixture into custom 3D-printed PLA frames over a craft-foam restrictive layer. To make the foam stronger and longer-lasting in humid conditions, I sprayed it with a citric acid solution, which cross-links the cellulose fibers, before letting it air-dry for 48 hours.",
+          ],
+          tags: ["Biomaterials", "Bioinspired Design", "3D Printing","Architecture"],
+          cover: "img/bioengineering/biofoam/biofoam5.jpg",
+          images: [
+            "img/bioengineering/biofoam/biofoam1.png",
+            "img/bioengineering/biofoam/biofoam2.png",
+            "img/bioengineering/biofoam/biofoam3.png",
+            ["img/bioengineering/biofoam/biofoam4.jpg", "img/bioengineering/biofoam/biofoam5.jpg"],
+          ],
+        },        
+        {
+          title: "Biodegradable Film",
+          year: "2023–2024",
+          description: "Developing a biodegradable film to replace the plastic lining in paper cups.",
+          body: [
+            "Most paper cups aren't just paper. They're lined with a thin layer of plastic, which stops them from being recycled or composted. RETRN Bio is a startup developing a biodegradable alternative: PHBV, a plastic produced by bacteria fed on spent grains, the leftover byproduct of brewing beer. This puts to use a resource that would otherwise go to waste. The company has received over $450,000 in federal grants from the National Science Foundation and the USDA to develop the technology.",
+            "As a research assistant in the Textiles Nanotechnology Lab at Cornell, led by Professor Juan Hinestroza, I analyzed the thermal properties of this PHBV, with RETRN Bio as a client. Using thermogravimetric analysis (TGA), I measured how the material breaks down as it heats up, and using differential scanning calorimetry (DSC), I measured its melting and crystallization behavior.",
+            "Characterizing these properties is a key step in scaling up production: they determine how the material can be processed into a thin, consistent film, and whether it can hold up to a hot drink.",
+            "Team: Professor Juan Hinestroza,  Abigail Reyes, Luiz Gustavo Ribeiro"
+          ],
+          tags: ["Biomaterials", "TGA", "DSC"],
+          cover: "img/bioengineering/biofilm/IMG_3900.jpg",
+          images: [
+            "img/bioengineering/biofilm/diagram1.jpg",
+            "img/bioengineering/biofilm/diagram2.jpg",
+            "img/bioengineering/biofilm/dsc.jpg",
+            "img/bioengineering/biofilm/tga.jpg",
+          ],
+        },
       ],
     },
     {

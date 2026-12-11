@@ -4,10 +4,20 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Geist Pixel runs small, so it's loaded here with a size boost.
+   Change size-adjust to make the pixel font bigger or smaller (100% = normal size). */
+@font-face {
+  font-family: "Geist Pixel Sized";
+  src: url("https://fonts.gstatic.com/s/geistpixel/v1/CSRs4zxZluGGW3oyI0A_AN0hQBvYDU4hBmqoKzAMWg.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 118%;
+}
+
 :root {
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --mono: "Geist Pixel Sized", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* Palette: black, pink, blue, orange */
   --bg: #050708;
