@@ -56,9 +56,11 @@ const PORTFOLIO = {
   //   body                       the full write-up in the project window: a list of paragraphs
   //   embed                      a live sketch or video that plays in the project window
   //   textFirst: true            show the writing above the video instead of below it
-  //   images                     a list of images for the window: "img/a.jpg" or { src: "img/a.jpg", caption: "..." }
+  //   images                     a list of images (or videos: .mp4 / .mov) for the window: "img/a.jpg" or { src: "img/a.jpg", caption: "..." }
   //   cover                      the card's image (if left out, the first image is used)
   //   link, linkLabel            optional button in the window that opens the original elsewhere
+  //   collaborators              the people you made it with, shown in their own section in the project window:
+  //                              "Name", or { name: "Name", role: "what they did", link: "https://..." }
   // Each car gets an accent color from the site palette (orange, teal, pink, blue); colors can repeat.
   lines: [
     {
@@ -189,8 +191,8 @@ const PORTFOLIO = {
             "The project was inspired by butterflies, which use the scales on their wings to help regulate their body temperature. Without my background in bioengineering and a class I'd taken in fluid dynamics, I wouldn't have been able to fully understand the importance of the butterfly scales and how they work.",
             "We 3D-printed a moisture-responsive material directly onto fabric. When it gets wet, it curls, pulling open an auxetic pattern that serves as vents. The auxetic pattern was modeled after butterfly scales, so the shirt breathes when the wearer starts to sweat.",
             "My role was to experiment with printing on fabric. Using Grasshopper to design the print paths, I varied the distance between each printed line, which changed how sensitive the material was to sweat. The printed fabric was then hand-sewn onto the auxetic pattern.",
-            "Team: Kyra Husen, Hayoung Lee, Yi Jia Liu, Juanita Londoño and Catherine Qin.",
           ],
+          collaborators: ["Hayoung Lee", "Yi Jia Liu", "Juanita Londoño", "Catherine Qin"],
           tags: ["Biomimetics", "Wearables", "3D Printing", "Grasshopper"],
           link: "https://drive.google.com/file/d/1aiAJqA_pavVnV3bWqGqId5C339pYG9fi/view?usp=sharing",
           linkLabel: "See the final crit presentation",
@@ -226,8 +228,8 @@ const PORTFOLIO = {
             "Most paper cups aren't just paper. They're lined with a thin layer of plastic, which stops them from being recycled or composted. RETRN Bio is a startup developing a biodegradable alternative: PHBV, a plastic produced by bacteria fed on spent grains, the leftover byproduct of brewing beer. This puts to use a resource that would otherwise go to waste. The company has received over $450,000 in federal grants from the National Science Foundation and the USDA to develop the technology.",
             "As a research assistant in the Textiles Nanotechnology Lab at Cornell, led by Professor Juan Hinestroza, I analyzed the thermal properties of this PHBV, with RETRN Bio as a client. Using thermogravimetric analysis (TGA), I measured how the material breaks down as it heats up, and using differential scanning calorimetry (DSC), I measured its melting and crystallization behavior.",
             "Characterizing these properties is a key step in scaling up production: they determine how the material can be processed into a thin, consistent film, and whether it can hold up to a hot drink.",
-            "Team: Professor Juan Hinestroza,  Abigail Reyes, Luiz Gustavo Ribeiro"
           ],
+          collaborators: ["Professor Juan Hinestroza", "Abigail Reyes", "Luiz Gustavo Ribeiro"],
           tags: ["Biomaterials", "TGA", "DSC"],
           cover: "img/bioengineering/biofilm/IMG_3900.jpg",
           images: [
@@ -245,10 +247,47 @@ const PORTFOLIO = {
       title: "Interactive Installation",
       short: "Installation",
       projects: [
-        { title: "Installation Piece", year: "2026", description: "What visitors experience, how it responds to them, and where it was shown.", tags: ["Sensors", "Projection"], link: "https://example.com", image: "" },
-        { title: "Responsive Light Work", year: "2025", description: "The tech behind it in a phrase, and what you wanted people to feel.", tags: ["Arduino", "LEDs"], link: "https://example.com", image: "" },
-        { title: "Sound Environment", year: "2024", description: "A short description of the space, the audience and the interaction.", tags: ["TouchDesigner", "Audio"], link: "https://example.com", image: "" },
-      ],
+                {
+          title: "Not So Alien",
+          year: "2026",
+          description: "Giving aliens to strangers to stick around New York City",
+          tags: ["Installation", "Public Intervention", "Participatory Design", "Character Design"],
+          cover: "img/installation/alien/aliens.JPG",
+          body: [
+            "This project was born out of a desire to help New Yorkers appreciate their surroundings more. We live in the greatest city in the world, yet we walk from point A to B on autopilot. What happens if I give little aliens to strangers and ask them to stick each one somewhere meaningful?",
+            "Over a prototype with my MFA cohort and two trials at Tompkins Square Park, the project evolved beyond its initial goal. The aliens definitely helped people reflect on their memories and the places that matter to them, but they didn't reach the audience I intended. I sat in the park patiently waiting for people to notice me, and the only ones who did were people who weren't on autopilot in the first place. That's something I'd consider next time.",
+            "I designed each alien to have its own personality, but the eyes and smile they all share make them visually cohesive. While giving them out, I realized a flow chart explained the activity much better than I could out loud.",
+            "This project taught me what it takes to get strangers to do something: a lot of patience, putting yourself in someone else's shoes, being pragmatic and keeping things simple. In a way, I set up a gift economy, where strangers chose to participate without an explicit reward. The reward is internal: a moment to reflect on life in the city.",
+          ],
+          images: [
+            "img/installation/alien/mebench.jpg",
+            ["img/installation/alien/aliens.JPG", "img/installation/alien/bench.jpg"],
+            { src: "img/installation/alien/flowchat.png"},
+            { src: "img/installation/alien/presentationscreenshot.png"},
+          ],
+        },
+        {
+          title: "Bryant Park Mirror Project",
+          year: "2026",
+          description: "What happens when you place a mirror in Bryant Park?",
+          tags: ["Public Intervention", "Installation", "Prototyping", "User Research"],
+          cover: "img/installation/mirror/DSC03397 copy.jpg",
+          body: [
+            "Bryant Park is an oxymoron: it is a relaxed, natural space tucked away in a bustling city. When looking up at the sky, you see a high density of trees and buildings. Knowing that many tourists frequent Bryant Park, we placed a mirror there to encourage mirror selfies that capture this oxymoron. More than 20 people took selfies in a span of one hour.",
+            "Out of curiosity, we wondered whether there would be more interaction in Times Square. When we moved the mirror there, no one stopped. The environment a person is in significantly affects how observant they are of their surroundings. While Times Square is crowded, people are constantly moving and likely overwhelmed, which leaves them no mental space to notice the mirror. Bryant Park, on the other hand, is a more relaxed environment. We placed the mirror at a choke point where people are funneled out of the park: a high volume of people walk past, but at a more leisurely pace than in Times Square, which made them more likely to stop and use it.",
+            "Back in Bryant Park, we wanted to make each interaction last longer and give it more meaning. I created a fill-in-the-blank \"I am...\" statement out of cardboard for people to complete. Unfortunately, no one used it. This might be because \"I am\" statements felt too daunting to fill in, or because the Velcro pieces on the back of the cardboard weren't obvious enough. We also added props, like a Statue of Liberty crown and the witch's hat from Wicked, and sticky notes for people to leave messages instead of just markers. We had realized that markers had a connotation of permanence, and people were afraid to mess up the already well-decorated mirror.",
+            "Overall, the most notable interaction was when a lady was trying to take a selfie with her dog, and a group of strangers held food behind the mirror so that the dog would look as if it were posing for the photo. It was fun to see how small changes can shape the behavior of people. This project taught me the importance of intuitive design and site surveying when it comes to building an interactive experience.",
+          ],
+          images: [
+            "img/installation/mirror/DSC03431 copy.jpg",
+            "img/installation/mirror/DSC03397 copy.jpg",
+            ["img/installation/mirror/DSC03408 copy.jpg", "img/installation/mirror/v1.MOV", "img/installation/mirror/v2.MOV"],
+            "img/installation/mirror/DSC03418 copy.jpg",
+            { src: "img/installation/mirror/IMG_0148.jpg", caption: "The fill-in-the-blank \"I am...\" statement" },
+            ["img/installation/mirror/IMG_0150.jpg", "img/installation/mirror/IMG_0149.jpg"],
+          ],
+          collaborators: ["Caroline Li", "Chiara Yang"],
+        },],
     },
     {
       id: "fabrication",
@@ -258,6 +297,16 @@ const PORTFOLIO = {
       projects: [
         { title: "Furniture Piece", year: "2026", description: "Materials, process and dimensions, plus what you learned making it.", tags: ["Wood", "CNC"], link: "https://example.com", image: "" },
         { title: "Laser-cut Object", year: "2025", description: "What it is, what it's made of, and how many iterations it took.", tags: ["Laser cutting", "Acrylic"], link: "https://example.com", image: "" },
+      ],
+    },
+    {
+      id: "experiments",
+      color: "#f4a3dc",
+      title: "Experiments",
+      short: "Experiments",
+      projects: [
+        // Replace this placeholder with your first experiment (same format as the other projects)
+        { title: "Experiment Title", year: "2026", description: "A line or two about what you tried and what happened.", tags: ["Experiment"] },
       ],
     },
     {
@@ -321,6 +370,10 @@ const PORTFOLIO = {
           embed: "https://openprocessing.org/sketch/3031171/embed/?plusEmbedHash=a2567d34&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
           cover: "img/coding/cadaver.jpg", // card image, e.g. "img/coding-sketch.jpg"
+          collaborators: [
+            { name: "Anirudh Yanambaka", role: "Torso" },
+            { name: "Ferril Parambil", role: "Legs" },
+          ],
           body: ["An exquisite corpse in p5.js, made with Anirudh Yanambaka and Ferril Parambil. Each of us drew one part of the body separately: I made the head, Anirudh made the torso and Ferril made the legs. We then stacked them into a single 400 × 600 canvas. Each part is clipped to its own band of the canvas, and the bands overlap slightly so the body joins up at the neck and waist.",
                 "Head (Kyra): a drawing that builds itself up out of dots. Every frame, the sketch samples random pixels from the original image and draws a dot wherever the image is dark, in whatever color you choose with the color picker. The dots never get erased, so the face slowly fills in, and switching colors partway through layers new colors over the old ones.",
                 "Torso (Anirudh Yanambaka): a bear-cyborg, with fur and claws on one half and armor plating and a glowing chest reactor on the other. Its arm cannon follows your mouse, and clicking fires a laser that stretches out to the cursor, flashes and fades.",
@@ -633,6 +686,7 @@ const PORTFOLIO = {
   // The project window's contents
   function projectContent(p) {
     const parts = [];
+
     // the video/sketch (or cover photo) at the top of the window
     let media = "";
     if (p.embed) {
@@ -646,20 +700,41 @@ const PORTFOLIO = {
     const body = Array.isArray(p.body) ? p.body : p.body ? [p.body] : [p.description];
     parts.push(`<div class="pp-text">${body.filter(Boolean).map((t) => `<p>${starItalics(t)}</p>`).join("")}</div>`);
     if (p.tags && p.tags.length) parts.push(`<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`);
+    // Collaborators: "Name", or { name, role, link }
+    if (p.collaborators && p.collaborators.length) {
+      const person = (c) => {
+        const o = typeof c === "string" ? { name: c } : c;
+        const name = o.link
+          ? `<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`
+          : esc(o.name);
+        return `<li><span class="collab-name">${name}</span>${o.role ? `<span class="collab-role">${esc(o.role)}</span>` : ""}</li>`;
+      };
+      parts.push(`<div class="pp-collab"><h4 class="service-h">Collaborators</h4><ul class="collab">${p.collaborators.map(person).join("")}</ul></div>`);
+    }
     if (p.textFirst) parts.push(media);
     const figure = (img) => {
       const o = typeof img === "string" ? { src: img } : img;
       if (!o || !o.src) return "";
+      // videos (.mp4, .mov, .webm) play right in the window, looping and muted like a GIF, with controls
+      const media = /\.(mp4|mov|m4v|webm)$/i.test(o.src)
+        ? `<video src="${esc(o.src)}" controls muted loop playsinline preload="metadata" aria-label="${esc(o.alt || o.caption || p.title)}"
+             onloadedmetadata="this.parentNode.style.setProperty('--r', this.videoWidth / this.videoHeight)"></video>`
+        : `<img src="${esc(o.src)}" alt="${esc(o.alt || o.caption || p.title)}" loading="lazy" onload="this.parentNode.style.setProperty('--r', this.naturalWidth / this.naturalHeight)">`;
       return `<figure class="pp-fig">
-        <img src="${esc(o.src)}" alt="${esc(o.alt || o.caption || p.title)}" loading="lazy" onload="this.parentNode.style.setProperty('--r', this.naturalWidth / this.naturalHeight)">
+        ${media}
         ${o.caption ? `<figcaption>${esc(o.caption)}</figcaption>` : ""}
       </figure>`;
     };
-    (p.images || []).forEach((img) => {
+    const photos = (p.images || []).map((img) =>
       // a list inside the list = one row of photos side by side
-      if (Array.isArray(img)) parts.push(`<div class="pp-row">${img.map(figure).join("")}</div>`);
-      else parts.push(figure(img));
-    });
+      Array.isArray(img) ? `<div class="pp-row">${img.map(figure).join("")}</div>` : figure(img)
+    ).join("");
+    if (photos) {
+      // "Skip to photos": floats at the bottom center of the window while the photos are out of sight below
+      // the writing (script.js decides whether it's needed and hides it once the photos come into view)
+      parts.push(`<div class="skip-float" hidden><button type="button" class="skip-photos" data-skip-photos>Skip to photos <span aria-hidden="true">&darr;</span></button></div>`);
+      parts.push(`<div class="pp-photos" id="pp-photos" tabindex="-1">${photos}</div>`);
+    }
     return parts.join("");
   }
 
@@ -1137,7 +1212,7 @@ const PORTFOLIO = {
     const next = SECTIONS[(i + 1) % SECTIONS.length];
     interior.style.setProperty("--line", s.color);
     $("#interior-kicker").textContent = s.id === "about"
-      ? "Car 01 · The conductor's cab"
+      ? "Car 01 · The conductor's car"
       : `Car ${String(i + 1).padStart(2, "0")} of ${String(SECTIONS.length).padStart(2, "0")}`;
     $("#interior-title").textContent = s.title;
     const led = `${s.id === "about" ? `Meet your conductor, ${P.name}` : s.title}  •  Next car: ${next.title}  •  Stand clear of the closing doors, please  •  `;
@@ -1245,6 +1320,7 @@ const PORTFOLIO = {
       ${p.link ? `<a class="exit-sign" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "View original")} <span aria-hidden="true">&#8599;</span></a>` : "<span></span>"}
       <div class="pp-pn right">${next ? pbtn(next, 1) : ""}</div>`;
     $(".pp-content", panel).scrollTop = 0;
+    watchSkipButton();
     if (panel.hidden) {
       panel.hidden = false;
       void panel.offsetWidth;
@@ -1252,6 +1328,24 @@ const PORTFOLIO = {
     }
     ppClose.focus({ preventScroll: true });
     announce(`Now viewing: ${p.title}.`);
+  }
+
+  // The floating "Skip to photos" button: only when the photos start below the visible part of the window,
+  // and only until you reach them
+  let skipWatch = null;
+  function watchSkipButton() {
+    if (skipWatch) { skipWatch.disconnect(); skipWatch = null; }
+    const box = $(".pp-content", panel), photos = $("#pp-photos"), float = $(".skip-float", panel);
+    if (!photos || !float) return;
+    requestAnimationFrame(() => {
+      const below = photos.getBoundingClientRect().top - box.getBoundingClientRect().top > box.clientHeight * .85;
+      float.hidden = !below;                                   // short write-up: the photos are already in view
+      if (!below) return;
+      skipWatch = new IntersectionObserver(([en]) => {
+        float.classList.toggle("gone", en.isIntersecting || en.boundingClientRect.top < en.rootBounds.top);
+      }, { root: box, rootMargin: "0px 0px -15% 0px" });
+      skipWatch.observe(photos);
+    });
   }
 
   function hideProject() {
@@ -1333,6 +1427,14 @@ const PORTFOLIO = {
       return;
     }
     if (e.target.closest("[data-close-project]")) { requestCloseProject(); return; }
+    if (e.target.closest("[data-skip-photos]")) {
+      const photos = $("#pp-photos");
+      if (photos) {
+        photos.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        photos.focus({ preventScroll: true });   // keyboard and screen-reader users land on the photos too
+      }
+      return;
+    }
     const opener = e.target.closest("[data-open]");
     if (opener) { e.preventDefault(); requestOpen(opener.dataset.open); return; }
     const walker = e.target.closest("[data-walk]");

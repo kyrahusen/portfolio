@@ -1248,6 +1248,9 @@ a { color: inherit; }
 .pp-row { display: flex; align-items: flex-start; gap: 1rem; margin: 0 0 1.4rem; }
 .pp-row .pp-fig { flex: var(--r, 1) 1 0; min-width: 0; margin: 0; }
 .pp-row .pp-fig img { width: 100%; height: auto; max-height: none; }
+/* videos in the project window: sized like the photos */
+.pp-fig video { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: 12px; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.pp-row .pp-fig video { width: 100%; height: auto; max-height: none; }
 @media (max-width: 640px) { .pp-row { flex-direction: column; } }
 
 /* ---------- Pizza rat cursor ----------
@@ -1410,3 +1413,60 @@ html.rat-right, html.rat-right *, html.rat-right *::before, html.rat-right *::af
 /* a soft shadow where each seat meets the bench top */
 .seats .ad-card { box-shadow: 0 .25rem .35rem -.1rem rgba(90, 70, 40, .35); border-radius: 0 0 1rem 1rem; }
 
+/* ---------- Collaborators (in the project window) ---------- */
+.pp-collab { margin: 0 0 1.6rem; }
+.pp-collab .service-h { margin-top: .4rem; }
+.collab { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.collab li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .4rem .9rem;
+  border: 1px solid var(--hair);
+  border-left: 2px solid var(--line, var(--pink));   /* the car's own color */
+  border-radius: .5rem;
+  background: rgba(255, 255, 255, .025);
+}
+.collab-name { font-size: .92rem; color: var(--text); }
+.collab-name a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--line, var(--pink)); }
+.collab-role { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- "Skip to photos" button: floats at the bottom center of the project window ---------- */
+.skip-float {
+  position: sticky;
+  bottom: 1.1rem;
+  z-index: 3;
+  height: 0;                          /* takes up no space: the button floats over the writing */
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.skip-float[hidden] { display: none; }
+.skip-float.gone { opacity: 0; transform: translateY(.6rem); }
+.skip-float.gone .skip-photos { pointer-events: none; }
+.skip-photos {
+  position: absolute;
+  bottom: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem 1.15rem;
+  border: 1px solid var(--line, var(--pink));        /* the car's own color */
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line, var(--pink)) 18%, rgba(10, 12, 13, .88));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 .5rem 1.6rem rgba(0, 0, 0, .55);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: .8rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.skip-photos:hover { background: var(--line, var(--pink)); color: #000; }
+.skip-photos span { transition: transform .2s; }
+.skip-photos:hover span { transform: translateY(2px); }
+.pp-photos { scroll-margin-top: 1rem; outline: none; }
