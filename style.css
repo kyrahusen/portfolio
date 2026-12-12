@@ -14,9 +14,18 @@
   size-adjust: 150%;
 }
 
+/* Montserrat (body text), loaded here so its size can be set in one place.
+   Change size-adjust in all three blocks to make ALL body text bigger or smaller (100% = normal size). */
+@font-face { font-family: "Montserrat Sized"; font-weight: 400; font-display: swap; size-adjust: 110%;
+  src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat Sized"; font-weight: 500; font-display: swap; size-adjust: 110%;
+  src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtZ6Ew-.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat Sized"; font-weight: 600; font-display: swap; size-adjust: 110%;
+  src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCu170w-.ttf") format("truetype"); }
+
 :root {
   --serif: "Bitcount Grid Double", "Instrument Serif", Georgia, serif; /* your name, car titles, project titles */
-  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; /* body text */
+  --sans: "Montserrat Sized", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; /* body text */
   --mono: "Jersey 15 Sized", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* Palette: black, pink, blue, orange */
@@ -390,14 +399,15 @@ a { color: inherit; }
 }
 .leaf.l { box-shadow: inset -1px 0 0 rgba(0, 0, 0, .55); }
 .leaf.r { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .16); }
-.leaf::before {
+.leaf::before {   /* a big window in the top part of each door leaf, with a dark rubber gasket */
   content: "";
   position: absolute;
-  top: 1.2em; left: .5em; right: .5em;
-  height: 5em;
-  border-radius: .55em;
+  top: 1em; left: .38em; right: .38em;
+  height: 5.6em;
+  border-radius: .7em / .9em;
   background: var(--glass-tint), var(--window);
-  box-shadow: var(--frame);
+  border: .2em solid #15181b;
+  box-shadow: 0 0 0 .1em #8d969d, var(--frame);
 }
 .car.doors-open .leaf.l { transform: translateX(-100%); }
 .car.doors-open .leaf.r { transform: translateX(100%); }
@@ -1136,7 +1146,7 @@ a { color: inherit; }
 .walk-btn:hover { border-color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .05); }
 .walk-btn .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
 
-/* Sliding doors over the interior */
+/* Sliding doors over the interior: the same chrome finish and window shape as the doors on the outside of the train */
 .idoor {
   position: absolute;
   top: 0; bottom: 0;
@@ -1144,34 +1154,32 @@ a { color: inherit; }
   width: 50.5%;
   display: flex;
   justify-content: center;
-  background: linear-gradient(90deg, #2b2e34, #3d4148 50%, #2b2e34);
-  transition: transform .8s cubic-bezier(.65, 0, .25, 1);
+  background:
+    linear-gradient(180deg,
+      #36424a 0%, #262e35 22%, #3a424a 45%, #30383f 66%,
+      #8e979f 78%, #c0c7cc 80.5%, #6c747c 84%,      /* the bright chrome line, same height as outside */
+      #3a4148 91%, #6a4c3a 98%, #2a2420 100%);
+  transition: transform .8s cubic-bezier(.6, .05, .25, 1);
 }
-.idoor.l { left: 0; box-shadow: inset -1px 0 0 rgba(0, 0, 0, .6); }
-.idoor.r { right: 0; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .15); }
-.idoor::before {
+.idoor.l { left: 0; box-shadow: inset -2px 0 0 rgba(0, 0, 0, .55); }        /* the seam where the doors meet */
+.idoor.r { right: 0; box-shadow: inset 2px 0 0 rgba(255, 255, 255, .16); }
+.idoor::before {   /* a big window in the top part of the door, like a real NYC subway door */
   content: "";
   position: absolute;
-  top: 10%; left: 20%; right: 20%;
-  height: 40%;
-  border-radius: .6rem;
+  top: 8%;
+  left: 50%;
+  height: 50%;                       /* tall, like the real windows: */
+  aspect-ratio: .68;                 /*   about two-thirds as wide as they are tall */
+  max-width: 72%;                    /* on narrow screens, never wider than most of the door */
+  transform: translateX(-50%);
+  border-radius: 22% / 16%;          /* softly rounded corners, a little rounder at the top and bottom */
   background: var(--glass-tint), var(--window);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .14), 0 0 80px rgba(240, 138, 60, .3);
-  box-shadow: 0 0 80px rgba(240, 138, 60, .3);
-}
-.sticker {
-  position: absolute;
-  top: 57%;
-  max-width: 60%;
-  padding: .45rem .7rem;
-  border-radius: .3rem;
-  background: rgba(255, 255, 255, .9);
-  color: #111;
-  font-family: var(--mono);
-  font-size: clamp(.55rem, 1.1vw, .7rem);
-  letter-spacing: .06em;
-  text-align: center;
-  text-transform: uppercase;
+  border: .9rem solid #15181b;        /* the thick black rubber gasket */
+  box-shadow:
+    0 0 0 .45rem #8d969d,              /* the steel frame around the gasket */
+    0 0 0 .55rem rgba(0, 0, 0, .45),
+    inset 0 .6rem 1.2rem rgba(0, 0, 0, .45),
+    0 0 90px rgba(240, 138, 60, .22);
 }
 .interior.open .idoor { pointer-events: none; }
 .interior.open .idoor.l { transform: translateX(-102%); }
