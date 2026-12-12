@@ -714,6 +714,7 @@ a { color: inherit; }
   animation: caret 1s steps(1) infinite;
 }
 @keyframes caret { 50% { opacity: 0; } }
+@keyframes pa-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
 /* ---------- Inside a car ---------- */
 .interior { position: fixed; inset: 0; z-index: 50; overflow: hidden; }
@@ -1186,7 +1187,14 @@ a { color: inherit; }
   .car-count, .board-hint { text-align: center; }
   .hint-long { display: none; }
   .hint-short { display: inline; }
-  .topbar { padding-block: 1.2rem; }
+  .topbar { padding-block: 1.2rem; flex-wrap: wrap; row-gap: .9rem; }
+  /* on phones the PA gets its own full-width row under the buttons, and long announcements wrap */
+  .pills { order: 1; margin-left: auto; }
+  .pa-system { order: 2; flex-basis: 100%; max-width: none; }
+  /* on phones each announcement scrolls across one line, like the LED strip inside the cars (script.js starts it) */
+  .ticker { text-overflow: clip; }
+  .ticker.scrolling .caret { display: none; }
+  .ticker.scrolling #ticker { display: inline-block; padding-left: 100%; animation: pa-scroll var(--dur, 12s) linear infinite; }
   .pills { gap: .35rem; }
   .pills a { padding: .4rem .8rem; font-size: .72rem; }
   .interior-header { flex-wrap: wrap; }
@@ -1203,6 +1211,7 @@ a { color: inherit; }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .ticker { white-space: normal; }
   *, *::before, *::after {
     animation-duration: .001ms !important;
     animation-iteration-count: 1 !important;

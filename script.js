@@ -742,7 +742,9 @@ const PORTFOLIO = {
     `Welcome aboard the ${P.name} portfolio line.`,
     "Tap any car to step inside.",
     "Your conductor is in the first car. Say hi!",
-    "Use the arrows or your arrow keys to walk the platform.",
+    window.matchMedia("(pointer: coarse)").matches                        // phones and tablets get a touch hint
+      ? "Swipe along the train to walk the platform."
+      : "Use the arrows or your arrow keys to walk the platform.",
     "Please stand clear of the closing doors.",
   ];
   let typeTimer = null;
@@ -753,7 +755,17 @@ const PORTFOLIO = {
     lastAnnounce = Date.now();
     srAnnouncer.textContent = text;
     clearInterval(typeTimer);
+    const ticker = tickerEl.parentElement;
+    ticker.classList.remove("scrolling");
     if (reduceMotion) { tickerEl.textContent = text; return; }
+    // phones: the whole announcement scrolls across one line instead of typing out
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      tickerEl.textContent = text;
+      ticker.style.setProperty("--dur", `${Math.max(7, text.length * 0.2).toFixed(1)}s`);
+      void ticker.offsetWidth;   // restart the scroll for each new announcement
+      ticker.classList.add("scrolling");
+      return;
+    }
     let i = 0;
     tickerEl.textContent = "";
     typeTimer = setInterval(() => {
