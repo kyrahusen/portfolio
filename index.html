@@ -21,6 +21,12 @@
 
   <!-- Top bar -->
   <header class="topbar">
+    <!-- PA system / announcements -->
+    <div class="pa-system">
+      <span class="pa-label" aria-hidden="true">PA</span>
+      <div class="ticker" aria-hidden="true"><span id="ticker"></span><span class="caret"></span></div>
+      <p class="sr-only" id="sr-announcer" aria-live="polite"></p>
+    </div>
     <nav class="pills" aria-label="Main">
       <a href="#/about" data-open="about">About</a>
       <a href="#work" data-scroll="work">Work</a>
@@ -41,6 +47,7 @@
       <div class="track-viewport" id="track-viewport" tabindex="-1">
         <div class="train" id="train" role="list" aria-label="Train cars. Each car is a category of work."></div>
       </div>
+      <canvas class="wind" id="wind" aria-hidden="true"></canvas>
       <button type="button" class="edge-btn prev" id="prev-car" aria-label="Previous car"><span aria-hidden="true">&larr;</span></button>
       <button type="button" class="edge-btn next" id="next-car" aria-label="Next car"><span aria-hidden="true">&rarr;</span></button>
     </div>
@@ -60,12 +67,6 @@
     <noscript><p class="noscript">This train runs on JavaScript. Please enable it to board.</p></noscript>
   </main>
 
-  <!-- PA system / announcements -->
-  <footer class="pa-system">
-    <span class="pa-label" aria-hidden="true">PA</span>
-    <div class="ticker" aria-hidden="true"><span id="ticker"></span><span class="caret"></span></div>
-    <p class="sr-only" id="sr-announcer" aria-live="polite"></p>
-  </footer>
 
   <!-- Inside a car (opens when you board) -->
   <div class="interior" id="interior" role="dialog" aria-modal="true" aria-labelledby="interior-title" hidden>

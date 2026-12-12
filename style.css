@@ -80,21 +80,13 @@ a { color: inherit; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* Night sky: stars and two soft glows */
+/* Night sky: soft glows (the sparkles are in img/bg-texture.jpg) */
 .sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1px 1px at 28% 72%, rgba(255,255,255,.5), transparent),
-    radial-gradient(1.5px 1.5px at 44% 30%, rgba(255,255,255,.6), transparent),
-    radial-gradient(1px 1px at 63% 12%, rgba(255,255,255,.6), transparent),
-    radial-gradient(1px 1px at 78% 58%, rgba(255,255,255,.45), transparent),
-    radial-gradient(1.5px 1.5px at 90% 26%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1px 1px at 6% 52%, rgba(255,255,255,.4), transparent),
-    radial-gradient(1px 1px at 52% 88%, rgba(255,255,255,.35), transparent),
     radial-gradient(ellipse 65% 45% at 10% 5%, rgba(46, 196, 214, .16), transparent 70%),
     radial-gradient(ellipse 50% 35% at 90% 15%, rgba(244, 163, 220, .12), transparent 70%),
     radial-gradient(ellipse 70% 40% at 50% 105%, rgba(240, 138, 60, .12), transparent 70%);
@@ -122,8 +114,8 @@ a { color: inherit; }
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
+  justify-content: space-between;   /* PA announcements on the left, About / Work / Contact on the right */
+  gap: 1.5rem;
   padding: 1.6rem clamp(1.2rem, 4vw, 3rem);
   font-family: var(--mono);
   font-size: .85rem;
@@ -146,8 +138,8 @@ a { color: inherit; }
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-  line-height: 1.05;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);   /* your name: smallest (phones), grows with the screen, largest */
+  line-height: .95;
   letter-spacing: -.01em;
   /* your name in the pink-to-orange gradient; inline-block so the gradient spans just the name */
   display: inline-block;
@@ -158,7 +150,7 @@ a { color: inherit; }
   color: transparent;
   filter: drop-shadow(0 0 26px rgba(244, 163, 220, .3));
 }
-.hero-sub { max-width: 52ch; margin: .35rem auto 0; font-size: .92rem; line-height: 1.6; color: var(--muted); }
+.hero-sub { max-width: 52ch; margin: -.2rem auto 0; font-size: 1.25rem; line-height: 1.6; color: var(--muted); }
 
 /* ---------- Platform scene ---------- */
 .platform { display: flex; flex-direction: column; scroll-margin-top: 1rem; }
@@ -190,6 +182,19 @@ a { color: inherit; }
     linear-gradient(90deg, transparent, #000 5%, #000 88%, transparent),
     linear-gradient(180deg, transparent, #000 18%, #000 94%, transparent);
   mask-composite: intersect;
+}
+
+/* invisible points on the train's roof and platform edge, so the wind knows where the train is */
+.wind-mark { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; visibility: hidden; }
+/* Pixel wind that blows past when the train moves (drawn by script.js) */
+.wind {
+  position: absolute;
+  z-index: 2;
+  left: 0; top: 0;
+  width: 100%;
+  height: clamp(340px, calc(100vh - 300px), calc(var(--em) * 42 + 30px));   /* same as the track */
+  pointer-events: none;
+  image-rendering: pixelated;
 }
 
 /* Arrow buttons on the edges of the train */
@@ -233,6 +238,7 @@ a { color: inherit; }
   transform-origin: 0 50%;
   transform-style: preserve-3d;
   will-change: transform;
+  pointer-events: none; /* the train's invisible backing layer sits in the same 3D plane as the cars and would steal clicks */
 }
 /* Ground under the train: platform edge, rails and sleepers, lying flat and receding */
 .train-bed {
@@ -256,7 +262,8 @@ a { color: inherit; }
   100% { transform: none; }
 }
 
-.car-slot { position: relative; flex: none; transform-style: preserve-3d; transition: opacity .2s; }
+.car-slot { position: relative; flex: none; transform-style: preserve-3d; transition: opacity .2s; pointer-events: none; }
+.car-slot .car { pointer-events: auto; } /* only the cars themselves take clicks */
 .car-slot + .car-slot::before { /* gangway */
   content: "";
   position: absolute;
@@ -308,7 +315,7 @@ a { color: inherit; }
 }
 .car .win, .car .cab-window { transition: filter .3s; }
 .car:hover .win, .car:hover .cab-window { filter: brightness(1.12); }
-.car:focus-visible { outline: 1px solid var(--pink); outline-offset: 6px; }
+.car:focus-visible { outline: 1px solid var(--line); outline-offset: 6px; }   /* the outline takes the car's own line color */
 
 .stripe {
   position: absolute;
@@ -473,6 +480,8 @@ a { color: inherit; }
 .cab-door {
   position: absolute;
   left: 6.15em; width: 3.1em; top: 4.2em; bottom: 1.6em;
+  /* set back into the front: shadow falls inside the top and left edges of the opening */
+  box-shadow: inset .45em 0 .35em -.1em rgba(0, 0, 0, .65), inset 0 .5em .4em -.1em rgba(0, 0, 0, .6), inset -.15em 0 .2em rgba(0, 0, 0, .35);
   border-radius: .3em .3em 0 0;
   background: linear-gradient(90deg, #6c747b, #a3abb2 50%, #6c747b);
 }
@@ -484,21 +493,32 @@ a { color: inherit; }
   border-radius: .5em;
   background: var(--glass-tint), var(--window);
 }
+/* the chrome frame around the door (the shading inside .cab-door makes the door look set back) */
+.door-frame {
+  position: absolute;
+  inset: -.28em -.28em 0 -.28em;
+  border: .28em solid #9aa2a9;
+  border-bottom: 0;
+  border-radius: .5em .5em 0 0;
+  border-color: #c3cad0 #7f878e #7f878e #b4bbc1;      /* chrome: lit from the top left */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), 0 .15em .3em rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
 .windshield {
   position: absolute;
   left: 10.3em; right: 1.1em; top: 4.4em;
   height: 6.4em;
   border-radius: .9em;
   background: var(--glass-tint), linear-gradient(180deg, #ffd9b0, #f08a3c 85%);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6), 0 0 1.8em rgba(240, 138, 60, .35);
+  box-shadow: inset 0 .45em .6em rgba(0, 0, 0, .6), inset .35em 0 .5em rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(0, 0, 0, .6), 0 0 0 .18em #7d858c;
 }
 .side-window {
   position: absolute;
-  left: 1.1em; width: 3.9em; top: 4.4em;
+  left: 1.1em; width: 3.4em; top: 4.4em;
   height: 6.4em;
   border-radius: .9em;
-  background: var(--glass-tint), linear-gradient(180deg, #3a3f45, #1b1f23);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  background: var(--glass-tint), linear-gradient(180deg, #ffd9b0, #f08a3c 85%);   /* lit, like the windshield */
+  box-shadow: inset 0 .45em .6em rgba(0, 0, 0, .6), inset .35em 0 .5em rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(0, 0, 0, .6), 0 0 0 .18em #7d858c;
 }
 .lamp {
   position: absolute;
@@ -580,6 +600,7 @@ a { color: inherit; }
 .journey {
   position: relative;
   z-index: 2;
+  pointer-events: none; /* its padding overlaps the bottom of the train: let clicks through to the cars */
   margin-top: -1.9rem; /* tucked up into the fade under the train */
   padding: 1.4rem clamp(1.2rem, 4vw, 3rem) 1.8rem;
   text-align: center;
@@ -607,6 +628,7 @@ a { color: inherit; }
 @keyframes nudgeR { 50% { transform: translateX(5px); } }
 
 .progress {
+  pointer-events: auto;
   display: grid;
   grid-template-columns: 1fr minmax(160px, 420px) 1fr;
   align-items: center;
@@ -646,14 +668,15 @@ a { color: inherit; }
 
 /* ---------- PA system ---------- */
 .pa-system {
-  margin-top: auto;
+  flex: 1;
+  min-width: 0;                     /* lets long announcements shorten with "…" instead of pushing the buttons off */
+  max-width: 42rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: .9rem clamp(1.2rem, 4vw, 3rem);
-  border-top: 1px solid var(--faint);
   color: var(--led);
 }
+.pills { flex: none; }
 .pa-label {
   padding: .1rem .35rem;
   border: 1px solid currentColor;
@@ -1068,15 +1091,24 @@ a { color: inherit; }
 }
 .exit-sign:hover { background: var(--pink); border-color: var(--pink); color: #000; }
 
-/* Walk between cars */
+/* Walk between cars: pinned to the left and right edges, halfway down the screen, so they're always in reach */
 .interior-nav {
+  position: fixed;
+  z-index: 3;                         /* under the sliding doors and project windows, over the car's contents */
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 clamp(1.2rem, 4vw, 3rem) 3rem;
+  padding: 0 .8rem;
+  pointer-events: none;               /* the empty middle doesn't block clicks on the seats */
+}
+.interior-nav .walk-btn {
+  pointer-events: auto;
+  font-size: .72rem;
+  padding: .5rem .9rem;
+  background: rgba(6, 8, 9, .72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .walk-btn {
   display: inline-flex;
@@ -1155,6 +1187,7 @@ a { color: inherit; }
   .interior-heading { flex-basis: calc(100% - 4rem); }
   .exit-btn { margin-left: auto; }
   .interior-nav .walk-label { display: none; }
+  .interior-nav { top: auto; bottom: 1rem; transform: none; }   /* on phones: along the bottom of the screen instead */
   .pp-head, .pp-content, .pp-foot { padding-inline: 1rem; }
   .pp-foot { grid-template-columns: 1fr 1fr; }
   .pp-foot > .exit-sign { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
@@ -1194,12 +1227,160 @@ a { color: inherit; }
 
 /* ---------- Pizza rat cursor ----------
    A cute mouse carrying a slice, like a classic NYC subway rat.
-   The two numbers (3 23) are the click point: the tip of the mouse's nose. */
+   The two numbers (30 19) are the click point: the middle of the mouse, so it clicks wherever the mouse is. */
 *, *::before, *::after {
-  cursor: url("img/cursor/pizza-mouse.svg") 3 23, url("img/cursor/pizza-mouse.png") 3 23, auto !important;
+  cursor: url("img/cursor/pizza-mouse.svg") 30 19, url("img/cursor/pizza-mouse.png") 30 19, auto !important;
 }
 /* moving right: the same mouse, mirrored (script.js switches between the two as you move) */
 html.rat-right, html.rat-right *, html.rat-right *::before, html.rat-right *::after {
-  cursor: url("img/cursor/pizza-mouse-right.svg") 56 23, url("img/cursor/pizza-mouse-right.png") 56 23, auto !important;
+  cursor: url("img/cursor/pizza-mouse-right.svg") 30 19, url("img/cursor/pizza-mouse-right.png") 30 19, auto !important;
 }
 
+/* ---------- Subway-seat cards (seats: true in script.js) ----------
+   One long beige bench seen straight on, like a real NYC subway car: molded orange and yellow
+   seats joined side by side, each split from the next by a beige ridge. The text sits on the
+   seatback, the photo on the seat. Every seat is the same size on every page. */
+.ad-grid.seats {
+  --bench: #ece2c8; --bench-lo: #cfc3a3;           /* the beige frame and its shaded edge */
+  grid-template-columns: repeat(auto-fill, 320px);   /* one fixed seat size everywhere */
+  justify-content: center;
+  column-gap: 0;
+  row-gap: 3.5rem;        /* each row is its own bench */
+  padding: 0 0 4rem;
+  align-items: start;
+}
+.seats .seat-wrap {
+  background: var(--bench);
+  padding: .55rem .35rem 1.9rem;                   /* side padding of two neighbours = one beige divider */
+  box-shadow: inset 0 -1.15rem 0 var(--bench-lo), inset 0 -1.3rem 0 #f6efdc;   /* the front lip of the bench */
+}
+.seats .seat-wrap.bench-start { border-radius: 1.6rem 0 0 1.2rem; }   /* rounded bench ends, like the moulded end panel */
+.seats .seat-wrap.bench-end   { border-radius: 0 1.6rem 1.2rem 0; }
+.seats .seat-wrap.bench-start.bench-end { border-radius: 1.6rem 1.6rem 1.2rem 1.2rem; }
+.seats .seat-back { border-top-left-radius: 1.8rem; border-top-right-radius: 1.8rem; }
+.seats .ad-card {
+  --seat: #f08a2e; --seat-hi: #ffb468; --seat-lo: #c9601c;
+  pointer-events: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #2a1405;
+  transition: filter .25s;
+}
+.seats .seat-wrap:nth-child(even) .ad-card { --seat: #f2b83a; --seat-hi: #ffdc85; --seat-lo: #cf9015; }
+.seats .ad-card:hover { background: none; transform: none; border-color: transparent; filter: brightness(1.07); }
+
+/* the seatback, with the text on it. Shaded like a scooped, glossy mould: a shine across the top,
+   darker sides where it curves forward, and light again at the bottom where it rolls into the seat */
+.seats .seat-back {
+  height: 290px;
+  border-radius: 1.6rem 1.6rem 0 0;
+  background:
+    radial-gradient(ellipse 75% 16% at 50% 7%, rgba(255, 255, 255, .18), transparent 80%),
+    linear-gradient(180deg, var(--seat-hi), var(--seat) 30%);
+  box-shadow:
+    inset 1.1rem 0 1.4rem -.7rem rgba(110, 45, 0, .28),
+    inset -1.1rem 0 1.4rem -.7rem rgba(110, 45, 0, .28);
+}
+/* the curved fold where the back meets the seat: the bend catches the light */
+.seats .seat-crease {
+  display: block;
+  height: 3rem;                                    /* tall and soft, so the light just glows across the bend */
+  background: linear-gradient(180deg, var(--seat), color-mix(in srgb, var(--seat), var(--seat-hi) 30%) 50%, var(--seat));
+  box-shadow:
+    inset 1.1rem 0 1.4rem -.7rem rgba(110, 45, 0, .28),
+    inset -1.1rem 0 1.4rem -.7rem rgba(110, 45, 0, .28);
+}
+/* the seat, with the photo on it: deepest just behind the fold, with a glossy rounded front edge */
+.seats .seat-pan {
+  position: relative;
+  height: 196px;
+  border-radius: 0 0 1rem 1rem;
+  background:
+    linear-gradient(180deg, transparent 84%, rgba(255, 244, 214, .22) 91%, transparent 97%),
+    linear-gradient(180deg, transparent 93%, rgba(110, 45, 0, .18)),
+    linear-gradient(180deg, var(--seat), color-mix(in srgb, var(--seat), var(--seat-hi) 35%) 70%, var(--seat));
+  box-shadow:
+    inset 1.1rem 0 1.4rem -.7rem rgba(110, 45, 0, .28),
+    inset -1.1rem 0 1.4rem -.7rem rgba(110, 45, 0, .28);
+}
+.seats .ad-media {
+  position: absolute;
+  inset: 1rem 1.2rem 2rem;
+  overflow: hidden;
+  border-radius: .8rem;
+  box-shadow: 0 .3rem .8rem rgba(80, 30, 0, .25);
+}
+.seats .ad-media img, .seats .ad-ph { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-bottom: 0; }
+.seats .ad-badge { color: var(--text); background: rgba(6, 8, 9, .72); }
+
+/* the text on the seatback */
+.seats .ad-body { height: 100%; padding: 1.5rem 1.4rem 1.2rem; gap: .5rem; overflow: hidden; }
+.seats .ad-meta { color: rgba(42, 20, 5, .7); }
+.seats .ad-body h3 { color: #1e0e03; font-size: 1.6rem; }
+.seats .ad-body p.ad-desc { color: rgba(42, 20, 5, .85); font-size: .92rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.seats .tags { max-height: 3.4rem; overflow: hidden; }
+.seats .tags li { border-color: rgba(42, 20, 5, .35); color: rgba(42, 20, 5, .8); background: rgba(255, 255, 255, .18); }
+.seats .ad-more { color: #1e0e03; }
+@media (max-width: 760px) { .ad-grid.seats { grid-template-columns: 320px; } }
+
+/* Background texture: faint concrete with a few faded white pixel sparkles (img/bg-texture.jpg) */
+.sky { isolation: isolate; }
+.sky::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url("img/bg-texture.jpg") center / cover; }
+
+/* ---------- Seat details: a dished mould with a raised rim, soft gloss, and a vent grille under the bench ---------- */
+.seats .seat-back { height: 300px; }   /* tall enough for a two-line title, three lines of description and a row of tags */
+.seats .ad-body > * { flex-shrink: 0; }                                   /* never squeeze a line of text in half */
+.seats .tags { max-height: 1.55rem; }                                     /* one row of tags on the card; the project window shows them all */
+.seats .ad-body p.ad-desc { max-height: calc(3 * 1.6em); }
+.seats .seat-back, .seats .seat-crease { position: relative; }
+.seats .seat-back {
+  background:
+    radial-gradient(ellipse 42% 5% at 38% 9%, rgba(255, 255, 255, .32), transparent 100%),          /* soft reflection, like glossy plastic */
+    radial-gradient(ellipse 80% 60% at 50% 55%, rgba(120, 50, 0, .10), transparent 75%),            /* the dished middle */
+    linear-gradient(180deg, var(--seat-hi), var(--seat) 30%);
+  box-shadow:
+    inset .55rem 0 0 color-mix(in srgb, var(--seat-hi), #fff 40%),     /* the raised rim, lit from the left */
+    inset -.55rem 0 0 color-mix(in srgb, var(--seat), #000 12%),
+    inset 0 .55rem 0 color-mix(in srgb, var(--seat-hi), #fff 45%),
+    inset 1.4rem 0 1.4rem -.6rem rgba(110, 45, 0, .25),                 /* the rim falls away into the bucket */
+    inset -1.4rem 0 1.4rem -.6rem rgba(110, 45, 0, .3);
+}
+.seats .seat-crease, .seats .seat-pan {
+  box-shadow:
+    inset .55rem 0 0 color-mix(in srgb, var(--seat-hi), #fff 40%),
+    inset -.55rem 0 0 color-mix(in srgb, var(--seat), #000 12%),
+    inset 1.4rem 0 1.4rem -.6rem rgba(110, 45, 0, .25),
+    inset -1.4rem 0 1.4rem -.6rem rgba(110, 45, 0, .3);
+}
+.seats .seat-pan {
+  background:
+    linear-gradient(180deg, transparent 84%, rgba(255, 244, 214, .22) 91%, transparent 97%),       /* the original glossy front edge */
+    linear-gradient(180deg, transparent 93%, rgba(110, 45, 0, .18)),
+    radial-gradient(ellipse 80% 55% at 50% 40%, rgba(120, 50, 0, .10), transparent 75%),
+    linear-gradient(180deg, var(--seat), color-mix(in srgb, var(--seat), var(--seat-hi) 35%) 70%, var(--seat));
+}
+/* Each seat sits on one beige bench. Between seats, a rounded beige ridge (lit down its middle,
+   shading toward the seats); under the seats, the bench's lighter top surface, then its thick front edge. */
+.seats .seat-wrap {
+  --lip: 2.3rem;                                   /* height of the bench's front edge */
+  position: relative;
+  padding: .55rem .5rem calc(var(--lip) + .45rem);
+  background:
+    linear-gradient(90deg, #fbf5e6 0, #ddd0b0 .5rem, transparent .5rem) 0 0 / 100% calc(100% - var(--lip)) no-repeat,    /* left half of the ridge */
+    linear-gradient(-90deg, #fbf5e6 0, #ddd0b0 .5rem, transparent .5rem) 0 0 / 100% calc(100% - var(--lip)) no-repeat,   /* right half of the ridge */
+    linear-gradient(180deg, #f8f2e2 0 .2rem, #e6dcc1 .2rem, #d3c6a5 70%, #bfb18e) 0 100% / 100% var(--lip) no-repeat,     /* the front edge */
+    var(--bench);
+  box-shadow: none;
+}
+.seats .seat-wrap.bench-start { border-radius: 1.6rem 0 0 .9rem; }
+.seats .seat-wrap.bench-end   { border-radius: 0 1.6rem .9rem 0; }
+.seats .seat-wrap.bench-start.bench-end { border-radius: 1.6rem 1.6rem .9rem .9rem; }
+/* the ends of a bench are rounded, so no half-ridge there */
+.seats .seat-wrap.bench-start { background-image: none, linear-gradient(-90deg, #fbf5e6 0, #ddd0b0 .5rem, transparent .5rem), linear-gradient(180deg, #f8f2e2 0 .2rem, #e6dcc1 .2rem, #d3c6a5 70%, #bfb18e); }
+.seats .seat-wrap.bench-end { background-image: linear-gradient(90deg, #fbf5e6 0, #ddd0b0 .5rem, transparent .5rem), none, linear-gradient(180deg, #f8f2e2 0 .2rem, #e6dcc1 .2rem, #d3c6a5 70%, #bfb18e); }
+.seats .seat-wrap.bench-start.bench-end { background-image: none, none, linear-gradient(180deg, #f8f2e2 0 .2rem, #e6dcc1 .2rem, #d3c6a5 70%, #bfb18e); }
+/* a soft shadow where each seat meets the bench top */
+.seats .ad-card { box-shadow: 0 .25rem .35rem -.1rem rgba(90, 70, 40, .35); border-radius: 0 0 1rem 1rem; }

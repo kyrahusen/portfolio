@@ -4,6 +4,7 @@
 const PORTFOLIO = {
   name: "Kyra Husen",
   role: "Artist, Bioengineer & Maker",
+  seats: true,   // true = project cards look like orange & yellow subway seats; false = the original cards
 
   // Your conductor. By default it's a backlit silhouette; tweak the options to match you,
   // or set `image` to a portrait or illustration of yourself (e.g. "img/me.png").
@@ -29,7 +30,17 @@ const PORTFOLIO = {
       { label: "Currently", value: "Looking for a Summer 2027 internship" },
       { label: "Commute", value: "The L. Still figuring out how to volunteer for L Train Thanksgiving." },
     ],
-    skills: ["Photography & Videography", "Lightroom", "Premiere Pro", "Photoshop","Arduino", "Laser Cutting", "Woodworking"],
+    skills: [
+      // photo, film & writing
+      "Photography & Videography", "35mm Film Photography", "Filmmaking", "Editorial & Fashion Photography", "Art Direction", "Writing",
+      "Lightroom", "Premiere Pro", "Photoshop",
+      // code
+      "p5.js", "JavaScript", "HTML & CSS",
+      // making
+      "Grasshopper", "3D Printing", "Arduino", "Laser Cutting", "Woodworking",
+      // science
+      "Biomaterials", "Bioinspired Design", "Thermogravimetric Analysis (TGA)", "Differential Scanning Calorimetry (DSC)",
+    ],
     links: [
       { label: "Email", href: "mailto:kyrahusen@gmail.com,husek870@newschool.edu" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/kyra-husen/" },
@@ -68,7 +79,7 @@ const PORTFOLIO = {
           textFirst: true
         },
           {
-          title: "NYFW People's Runaway 2026",
+          title: "NYFW People's Runway 2026",
           year: "2026",
           description: "BTS Shots for Quine Li",
           body: ["For NYFW, I had the privilege of working with Kuai Li, the designer behind Quine Li, a Brooklyn-based brand known for its sculptural womenswear that has dressed the likes of Kylie Jenner, Megan Thee Stallion and Michelle Yeoh. Quine Li was one of five emerging Brooklyn designers featured in KidSuper's People's Runway at Brooklyn Borough Hall. While volunteering to dress models backstage, I brought my camera along to capture these shots."],          
@@ -258,7 +269,7 @@ const PORTFOLIO = {
         {
           title: "Painting with Basic Shapes",
           year: "2026",
-          description: "Exploring different shapes in psj5.",
+          description: "Exploring different shapes in p5.js.",
           tags: ["p5.js", "OpenProcessing"],
           embed: "https://openprocessing.org/sketch/3003542/embed/?plusEmbedHash=5e91c268&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
@@ -415,6 +426,42 @@ const PORTFOLIO = {
   /* ---------- Templates ---------- */
   let svgCount = 0;
   // crop: "full" for the About portrait, "window" for a head-and-shoulders crop in the cab window
+  // The conductor drawn as pixel art: the silhouette is traced onto a coarse grid, then each row is lit
+  // pink on the front edge and teal on the back edge, like the backlit version
+  const pixelCache = {};
+  function pixelFigure(figure) {
+    if (pixelCache[figure]) return pixelCache[figure];
+    const ds = [...figure.matchAll(/d="([^"]+)"/g)].map((m) => m[1]);
+    const CELL = 4, X0 = 40, Y0 = 16, GW = 40, GH = 52;     // 40 pixels wide, in the drawing's own units
+    const cv = document.createElement("canvas");
+    cv.width = GW; cv.height = GH;
+    const g = cv.getContext("2d");
+    g.scale(1 / CELL, 1 / CELL); g.translate(-X0, -Y0);
+    ds.forEach((d) => g.fill(new Path2D(d)));
+    const px = g.getImageData(0, 0, GW, GH).data;
+    const on = (i, j) => i >= 0 && j >= 0 && i < GW && j < GH && px[(j * GW + i) * 4 + 3] > 110;
+    let out = "";
+    for (let j = 0; j < GH; j++) {
+      let f0 = -1, last = -1;
+      for (let i = 0; i < GW; i++) if (on(i, j)) { if (f0 < 0) f0 = i; last = i; }
+      if (f0 < 0) continue;
+      let runCol = null, runStart = 0;
+      const flush = (end) => { if (runCol) out += `<rect x="${X0 + runStart * CELL}" y="${Y0 + j * CELL}" width="${(end - runStart) * CELL}" height="${CELL}" fill="${runCol}"/>`; };
+      for (let i = 0; i <= GW; i++) {
+        let col = null;
+        if (i < GW && on(i, j)) {
+          col = "#120a14";
+          if (i === f0 || (!on(i, j - 1) && i < GW * .6)) col = "#f4a3dc";
+          else if (i === f0 + 1) col = "#7a4a73";
+          else if (i === last || (!on(i + 1, j) && i > GW * .5)) col = "#2ec4d6";
+          else if (i === last - 1 || (!on(i + 2, j) && i > GW * .5)) col = "#1f5e68";
+        }
+        if (col !== runCol) { flush(i); runCol = col; runStart = i; }
+      }
+    }
+    return (pixelCache[figure] = `<g shape-rendering="crispEdges">${out}</g>`);
+  }
+
   function conductorArt(crop = "full") {
     const c = P.conductor;
     const label = `Portrait of ${P.name} as the train conductor`;
@@ -457,11 +504,7 @@ const PORTFOLIO = {
         </linearGradient>
       </defs>
       <g mask="url(#${id}m)"><g class="c-breathe">
-        <g fill="none" stroke="url(#${id})" stroke-width="5" stroke-linejoin="round">${figure}</g>
-        <g class="c-fig">${figure}</g>
-        ${c.cap === false ? "" : `<rect class="c-tie" x="92" y="36" width="9" height="6" rx="1"/>`}
-        ${style === "ponytail" ? `<path class="c-lapel" d="M 168 74 C 180 100 174 134 178 164 M 163 86 C 169 116 165 146 171 178"/>` : ""}
-        ${style === "long" ? `<path class="c-lapel" d="M 150 84 C 154 120 150 156 156 190 M 142 100 C 144 130 141 160 146 186"/>` : ""}
+        ${pixelFigure(figure)}
         ${c.glasses ? `<path class="c-lens" d="M 76 70 L 90 70 L 106 68"/>` : ""}
       </g></g>
     </svg>`;
@@ -496,6 +539,25 @@ const PORTFOLIO = {
     return html;
   })();
 
+  // Subway-seat cards: a flat, front-on molded seat (the back with the text, a crease, then the seat
+  // with the photo). Seats sit side by side on one beige bench, like a real NYC subway car.
+  const seatHTML = (body, inner) =>
+    `<div class="seat-back">${body}</div><span class="seat-crease" aria-hidden="true"></span><div class="seat-pan">${inner}</div>`;
+
+  // Round only the outer corners of each bench: mark the first and last seat in every row
+  function markBenchEnds() {
+    document.querySelectorAll(".ad-grid.seats").forEach(g => {
+      const seats = [...g.children];
+      seats.forEach((el, i) => {
+        const prev = seats[i - 1], next = seats[i + 1];
+        el.classList.toggle("bench-start", !prev || prev.offsetTop !== el.offsetTop);
+        el.classList.toggle("bench-end", !next || next.offsetTop !== el.offsetTop);
+      });
+    });
+  }
+  const benchWatch = new ResizeObserver(markBenchEnds);   // re-mark once the grid is laid out, and whenever it reflows
+  window.addEventListener("resize", markBenchEnds);
+
   const doorHTML = () => `<span class="door"><span class="leaf l"></span><span class="leaf r"></span></span>`;
 
   function carHTML(s, i) {
@@ -516,7 +578,7 @@ const PORTFOLIO = {
             ? `<span class="cab-face">
                  <span class="cab-sign" aria-hidden="true">${esc(P.about.letter || P.name.charAt(0))}</span>
                  <span class="side-window"></span>
-                 <span class="cab-door"></span>
+                 <span class="cab-door"><span class="door-frame"></span></span>
                  <span class="windshield"></span>
                  <span class="lamp red l"></span><span class="lamp white l"></span>
                  <span class="lamp white r"></span><span class="lamp red r"></span>
@@ -540,21 +602,23 @@ const PORTFOLIO = {
       media = `<div class="ad-ph" aria-hidden="true"></div>`;
     }
     const imgCount = (p.images || []).length;
-    const badge = p.embed
-      ? `<span class="ad-badge"><span class="live-dot"></span>Live sketch</span>`
+    const isVideo = /youtube\.com|youtu\.be|vimeo\.com/i.test(p.embed || "");
+    const badge = (p.embed || p.sketch)
+      ? `<span class="ad-badge"><span class="live-dot"></span>${isVideo ? "Film" : "Live sketch"}</span>`
       : imgCount > 1 ? `<span class="ad-badge">${imgCount} images</span>` : "";
     const tags = p.tags && p.tags.length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-    return `
-      <article class="ad-card">
-        <div class="ad-media">${media}${badge}</div>
+    const body = `
         <div class="ad-body">
           <p class="ad-meta">${esc([p.year, s.title].filter(Boolean).join(" · "))}</p>
           <h3><button type="button" class="ad-open" data-project="${esc(s.id)}/${esc(p._id)}">${esc(p.title)}</button></h3>
           <p class="ad-desc">${esc(p.description)}</p>
           ${tags}
           <span class="ad-more" aria-hidden="true">Open project <span>&rarr;</span></span>
-        </div>
-      </article>`;
+        </div>`;
+    return `
+      ${P.seats
+        ? `<div class="seat-wrap"><article class="ad-card">${seatHTML(body, `<div class="ad-media">${media}${badge}</div>`)}</article></div>`
+        : `<article class="ad-card"><div class="ad-media">${media}${badge}</div>${body}</article>`}`;
   }
 
   // Any YouTube link (watch, youtu.be, shorts, or an embed link) becomes the embeddable version,
@@ -603,7 +667,7 @@ const PORTFOLIO = {
     const n = s.projects.length;
     return `
       <p class="section-kicker">${n} project${n === 1 ? "" : "s"} on board</p>
-      <div class="ad-grid">${s.projects.map((p, n) => adCard(p, s, n)).join("")}</div>`;
+      <div class="ad-grid${P.seats ? " seats" : ""}">${s.projects.map((p, n) => adCard(p, s, n)).join("")}</div>`;
   }
 
   function aboutContent() {
@@ -718,13 +782,185 @@ const PORTFOLIO = {
   const maxPos = () => centers()[slots.length - 1];
   const clampPos = (x) => Math.max(minPos(), Math.min(maxPos(), x));
 
+  /* Pixel wind: when the train moves, little pixel-art gusts (streaks with curls, like a weather icon)
+     blow past it in the black sky above the roof and below the platform, flowing along the train's
+     diagonal, opposite to the way it's going. Every gust is randomly made. Invisible markers on the
+     train's roof and platform edge tell the wind where the train is on screen, so it never covers it. */
+  const windMarks = (() => {
+    const mk = (y, z) => {
+      const s = document.createElement("span");
+      s.className = "wind-mark";
+      s.style.cssText = `top:${y};transform:translateZ(${z})`;
+      train.appendChild(s);
+      return s;
+    };
+    const top = "calc(var(--em) * -3.6)", bottom = "calc(100% + var(--em) * 1.4)";
+    return {
+      roofNear: [mk(top, "calc(var(--em) * -3.6)"), mk(top, "calc(var(--em) * -3.6)")],
+      roofFar: [mk(top, "calc(var(--em) * -13.4)"), mk(top, "calc(var(--em) * -13.4)")],
+      edge: [mk(bottom, "calc(var(--em) * 5)"), mk(bottom, "calc(var(--em) * 5)")],
+      all() { return [...this.roofNear, ...this.roofFar, ...this.edge]; },
+    };
+  })();
+
+  const wind = (() => {
+    const cv = $("#wind");
+    if (!cv || reduceMotion) return () => {};
+    const ctx = cv.getContext("2d");
+    const COLORS = ["#b6dcf5", "#cfe8f8", "#9fd0ef"];
+    const CURL = [".####.", "#....#", "#.##.#", "#..#.#", "....#.", "####.."];   // joins the streak at its bottom-left
+    const gusts = [];
+    let W = 0, H = 0, dpr = 1, last = null, acc = 0, raf = 0, prevT = 0, tick = 0;
+    const rnd = (n) => Math.floor(Math.random() * n);
+    const px = () => 3;   // size of one wind pixel
+
+    function size() {
+      dpr = window.devicePixelRatio || 1;
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+    new ResizeObserver(size).observe(cv);
+
+    // Where the train is on screen right now: the line along the top of its roof, and the platform edge
+    function trainLines() {
+      const o = cv.getBoundingClientRect();
+      const pt = (el) => { const r = el.getBoundingClientRect(); return [r.left - o.left, r.top - o.top]; };
+      const line = ([a, b]) => {
+        const [x1, y1] = pt(a), [x2, y2] = pt(b);
+        const m = (y2 - y1) / ((x2 - x1) || 1);
+        return { m, at: (x) => y1 + (x - x1) * m };
+      };
+      const near = line(windMarks.roofNear), far = line(windMarks.roofFar), edge = line(windMarks.edge);
+      const roofAt = (x) => Math.min(near.at(x), far.at(x)) - 16;
+      return { roofAt, roofM: far.m, edgeAt: (x) => edge.at(x) + 6, edgeM: edge.m };
+    }
+
+    function makeGust(dir) {
+      const cells = [];
+      const rows = 1 + rnd(2), maxLen = 16 + rnd(14);
+      let y = 0;
+      for (let r = 0; r < rows; r++) {
+        const len = maxLen - rnd(12), x0 = rnd(8);
+        let x = x0;
+        while (x < len) {                                     // a streak, sometimes broken into dashes
+          const seg = Math.min(len - x, 4 + rnd(14));
+          for (let i = 0; i < seg; i++) cells.push([x + i, y]);
+          x += seg + (Math.random() < .35 ? 2 + rnd(3) : 0);
+        }
+        const curlUp = r === 0 && Math.random() < .8, curlDown = r === rows - 1 && rows > 1 && Math.random() < .6;
+        if (curlUp || curlDown) {
+          CURL.forEach((line, cy) => [...line].forEach((c, cx) => {
+            if (c === "#") cells.push([len + cx, curlUp ? y - 5 + cy : y + 5 - cy]);
+          }));
+        }
+        if (Math.random() < .4) {                             // a stray little puff
+          const bx = rnd(len), by = y - 2;
+          for (let i = 0; i < 2 + rnd(3); i++) cells.push([bx + i, by]);
+        }
+        y += 3 + rnd(2);
+      }
+      const minX = Math.min(...cells.map(c => c[0])), maxX = Math.max(...cells.map(c => c[0]));
+      const minY = Math.min(...cells.map(c => c[1])), maxY = Math.max(...cells.map(c => c[1]));
+      const p = px();
+      return {
+        // curls lead the way it blows; last value: 0 at the tail, 1 at the curl
+        cells: cells.map(([x, cy]) => [dir > 0 ? x - minX : maxX - x, cy - minY, (x - minX) / Math.max(1, maxX - minX)]),
+        w: (maxX - minX + 1) * p, h: (maxY - minY + 1) * p, p,
+        x: dir > 0 ? W * (Math.random() * .55 - .1) : W * (.45 + Math.random() * .55),
+        above: null,                                         // in the sky above the roof, or below the platform (picked below)
+        off: 10 + Math.random() * 150,                       // how far from the train
+        speed: dir * (260 + Math.random() * 220),            // px per second, along the train
+        age: 0, life: 1 + Math.random() * .6,
+        color: COLORS[rnd(COLORS.length)],
+      };
+    }
+    function spawn(dir) {
+      const g = makeGust(dir), L = trainLines(), cx0 = g.x + g.w / 2;
+      const tilt = (g.w / 2) * Math.max(Math.abs(L.roofM), Math.abs(L.edgeM));
+      const roomAbove = L.roofAt(cx0) - g.h - tilt, roomBelow = H - L.edgeAt(cx0) - g.h - tilt;
+      // mostly the sky above the roof, but only where there's space; otherwise below the platform
+      g.above = roomAbove > 40 && (roomBelow < 40 || Math.random() < roomAbove / (roomAbove + roomBelow) + .15);
+      g.off = 10 + Math.random() * Math.max(10, Math.min(150, (g.above ? roomAbove : roomBelow) - 14));
+      return g;
+    }
+
+    // Drawn like hand-animated pixel art (see SLYNYRD's wind tutorial): flat colour, stepped at 12 frames a
+    // second, each gust drawing itself on from the tail to the curl, then erasing from the tail
+    const STEP = 1 / 12;
+    function frame(t) {
+      const dt = Math.min(.05, prevT ? (t - prevT) / 1000 : .016);
+      prevT = t;
+      tick += dt;
+      if (tick >= STEP) {
+        tick %= STEP;
+        const L = trainLines();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        // never draw over the train: cut its band (roof line to platform edge) out of the drawing area
+        ctx.beginPath();
+        ctx.rect(0, 0, W, H);
+        ctx.moveTo(0, L.roofAt(0)); ctx.lineTo(W / 2, L.roofAt(W / 2)); ctx.lineTo(W, L.roofAt(W));
+        ctx.lineTo(W, L.edgeAt(W)); ctx.lineTo(W / 2, L.edgeAt(W / 2)); ctx.lineTo(0, L.edgeAt(0)); ctx.closePath();
+        ctx.clip("evenodd");
+        for (let i = gusts.length - 1; i >= 0; i--) {
+          const g = gusts[i];
+          g.age += STEP;
+          if (g.age >= g.life) { gusts.splice(i, 1); continue; }
+          const m = g.above ? L.roofM : L.edgeM;            // the train's slope on screen
+          const k = Math.hypot(1, m);
+          g.x += (g.speed / k) * STEP;                       // move along the train's diagonal
+          const cx0 = g.x + g.w / 2;
+          // keep the whole gust on screen: squeeze it closer to the train, or switch sides if there's no room
+          const tilt = (g.w / 2) * Math.abs(m);             // the slant lifts one end of the gust
+          const roomAbove = L.roofAt(cx0) - g.h - tilt - 4, roomBelow = H - L.edgeAt(cx0) - g.h - tilt - 4;
+          if (g.above && roomAbove < 8 && roomBelow > roomAbove) g.above = false;
+          else if (!g.above && roomBelow < 8 && roomAbove > roomBelow) g.above = true;
+          const off = Math.max(4, Math.min(g.off, g.above ? roomAbove : roomBelow));
+          const oy0 = g.above ? L.roofAt(cx0) - off - g.h : L.edgeAt(cx0) + off;
+          const lineAtStart = oy0 - (g.w / 2) * m;           // the gust's left end, following the slope
+          const head = Math.min(1, g.age / g.life / .45), tail = Math.max(0, (g.age / g.life - .5) / .5);
+          ctx.globalAlpha = .85;
+          ctx.fillStyle = g.color;
+          const ox = Math.round(g.x / g.p) * g.p;
+          for (const [cx, cy, at] of g.cells) {
+            if (at > head || at < tail) continue;
+            // step each column up or down with the slope, so lines stair-step like pixel art
+            const sy = Math.round((lineAtStart + cx * g.p * m) / g.p) * g.p;
+            ctx.fillRect(ox + cx * g.p, sy + cy * g.p, g.p, g.p);
+          }
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
+      if (gusts.length) raf = requestAnimationFrame(frame);
+      else { raf = 0; prevT = 0; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+    }
+
+    return (p) => {                                          // called every time the train moves
+      if (last === null) { last = p; return; }
+      const d = p - last; last = p;
+      if (!d || !W) return;
+      acc += Math.abs(d);
+      while (acc > 220) {
+        acc -= 220 + rnd(220);
+        if (gusts.length < 6) gusts.push(spawn(d > 0 ? 1 : -1));
+      }
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+  })();
+
   function render() {
     train.style.transform = `rotateX(-11deg) rotateY(${angle()}deg) translateX(${-pos}px)`;
     // The ground only spans from just before the nearest visible car into the distance
     // (anything closer would end up behind the camera)
     bed.style.left = `${pos - carW() * 1.3}px`;
     bed.style.width = `${carW() * 7}px`;
+    const [a1, a2] = [pos - carW() * .6, pos + carW() * 1.2];     // wind markers: two points along the visible train
+    windMarks.roofNear[0].style.left = windMarks.roofFar[0].style.left = windMarks.edge[0].style.left = `${a1}px`;
+    windMarks.roofNear[1].style.left = windMarks.roofFar[1].style.left = windMarks.edge[1].style.left = `${a2}px`;
     updateCurrent();
+    wind(pos);
   }
 
   function goTo(id, focus = false) {
@@ -795,6 +1031,7 @@ const PORTFOLIO = {
 
   // Mouse wheel and trackpad move the train along its track
   viewport.addEventListener("wheel", (e) => {
+    if (drag) { e.preventDefault(); return; } // don't slide the train out from under a click
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     const from = glideTarget ?? pos;
     if ((d < 0 && from <= minPos() + 0.5) || (d > 0 && from >= maxPos() - 0.5)) return; // at an end: let the page scroll
@@ -809,15 +1046,18 @@ const PORTFOLIO = {
   let suppressClick = false;
   const dragScale = () => 1.25 / Math.cos((angle() * Math.PI) / 180); // screen px -> px along the angled train
   viewport.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || !arrived) return;
+    if (e.button !== 0) return;
     stopGlide();
-    drag = { id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, start: pos, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+    const car = e.target.closest("[data-open]");
+    drag = { id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, start: pos, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0,
+             car: car ? car.dataset.open : null, canDrag: arrived };
   });
   window.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
     if (!drag.moved) {
+      if (!drag.canDrag) return;
       if (Math.abs(dx) < (drag.type === "mouse" ? 10 : 6)) return; // a little wobble during a click isn't a drag
       if (drag.type !== "mouse" && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical swipe: let the page scroll
       drag.moved = true;
@@ -833,6 +1073,16 @@ const PORTFOLIO = {
   });
   function endDrag() {
     if (!drag) return;
+    if (!drag.moved && drag.car) {
+      // open the car the press started on, rather than relying on the browser's click
+      // (which gets lost if the train moved under the pointer between press and release)
+      const id = drag.car;
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+      drag = null;
+      requestOpen(id);
+      return;
+    }
     if (drag.moved) {
       suppressClick = true;
       viewport.classList.remove("dragging");
@@ -854,7 +1104,7 @@ const PORTFOLIO = {
   // Tabbing to a car brings it to the centre (and stops the browser from scrolling the box itself)
   viewport.addEventListener("focusin", (e) => {
     const slot = e.target.closest(".car-slot");
-    if (slot && arrived) goTo(slot.dataset.id);
+    if (slot && arrived && !drag) goTo(slot.dataset.id); // clicks open the car directly instead
   });
   viewport.addEventListener("scroll", () => { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
 
@@ -886,6 +1136,8 @@ const PORTFOLIO = {
     track.style.animationDuration = `${Math.round(half.length * 0.2)}s`; // same speed for any message length
     iBody.innerHTML = s.id === "about" ? aboutContent() : lineContent(s);
     $("#interior-nav").innerHTML = walkNav(s);
+    document.querySelectorAll(".ad-grid.seats").forEach(g => benchWatch.observe(g));
+    requestAnimationFrame(markBenchEnds);
     scene.scrollTop = 0;
   }
 
@@ -1058,7 +1310,8 @@ const PORTFOLIO = {
   }
 
   document.addEventListener("click", (e) => {
-    const proj = e.target.closest("[data-project]");
+    const seat = e.target.closest(".ad-card");
+    const proj = e.target.closest("[data-project]") || (seat && seat.querySelector("[data-project]"));
     if (proj) { requestProject(proj.dataset.project); return; }
     const swap = e.target.closest("[data-project-swap]");
     if (swap) {
