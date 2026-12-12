@@ -4,20 +4,20 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Geist Pixel runs small, so it's loaded here with a size boost.
+/* Jersey 15 runs small, so it's loaded here with a size boost.
    Change size-adjust to make the pixel font bigger or smaller (100% = normal size). */
 @font-face {
-  font-family: "Geist Pixel Sized";
-  src: url("https://fonts.gstatic.com/s/geistpixel/v1/CSRs4zxZluGGW3oyI0A_AN0hQBvYDU4hBmqoKzAMWg.ttf") format("truetype");
+  font-family: "Jersey 15 Sized";
+  src: url("https://fonts.gstatic.com/s/jersey15/v4/_6_9EDzuROGsUuk2TWjSYg.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
-  size-adjust: 118%;
+  size-adjust: 150%;
 }
 
 :root {
   --serif: "Bitcount Grid Double", "Instrument Serif", Georgia, serif; /* your name, car titles, project titles */
-  --sans: "Alata", system-ui, -apple-system, "Segoe UI", sans-serif; /* body text */
-  --mono: "Geist Pixel Sized", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; /* body text */
+  --mono: "Jersey 15 Sized", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* Palette: black, pink, blue, orange */
   --bg: #050708;
@@ -59,6 +59,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
+  font-weight: 600;              /* body text weight: 400 = regular, 500 = medium, 600 = semi-bold */
+  font-synthesis-weight: none;   /* the pixel fonts only come in one weight: never fake-bold them */
   -webkit-font-smoothing: antialiased;
 }
 body.no-scroll { overflow: hidden; }
@@ -475,9 +477,9 @@ a { color: inherit; }
   border: .12em solid currentColor;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(244, 163, 220, .16), rgba(5, 5, 6, .9) 70%);
-  font-family: var(--sans);
+  font-family: var(--mono);   /* the same pixel font as the signs */
   font-size: 1.5em;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   color: var(--pink);
   text-shadow: 0 0 .35em rgba(244, 163, 220, .95);
@@ -1399,3 +1401,4 @@ html.rat-right, html.rat-right *, html.rat-right *::before, html.rat-right *::af
 .seats .seat-wrap.bench-start.bench-end { background-image: none, none, linear-gradient(180deg, #f8f2e2 0 .2rem, #e6dcc1 .2rem, #d3c6a5 70%, #bfb18e); }
 /* a soft shadow where each seat meets the bench top */
 .seats .ad-card { box-shadow: 0 .25rem .35rem -.1rem rgba(90, 70, 40, .35); border-radius: 0 0 1rem 1rem; }
+
