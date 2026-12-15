@@ -23,8 +23,9 @@ const PORTFOLIO = {
     color: "#f1ece6",
     letter: "K",          // the route letter in the glowing circle on the front of the train
     heading: "Hi, my name is Kyra!", // wrap words in *stars* to make them italic
-    bio: ["After finishing my bachelor's in Biological Engineering at Cornell University, I wanted to pursue something where I could express myself more, which led me to an MFA in Design and Technology at Parsons.", 
-      "I've always been fascinated with the physical environment. It's the reason I pursued bioengineering in the first place. To me, bioengineering is a way to create more environmentally friendly materials. Now, in my MFA, I am approaching that same fascination from a different angle, focusing on what it means to appreciate our surroundings on a daily basis. What can I do as an artist to help others appreciate their physical surroundings more?"    ],
+    bio: ["After finishing my bachelor's in Biological Engineering at Cornell University, I wanted to pursue something where I could express myself more, which led me to an MFA in Design and Technology at Parsons.",
+      "I've always been fascinated with the physical environment. It's the reason I pursued bioengineering in the first place. To me, bioengineering is a way to create more environmentally friendly materials. Now, in my MFA, I am approaching that same fascination from a different angle, focusing on what it means to appreciate our surroundings on a daily basis. What can I do as an artist to help others appreciate their physical surroundings more?",
+    ],
     facts: [
       { label: "Based in", value: "Manhattan, NY" },
       { label: "Currently", value: "Looking for a Summer 2027 internship" },
@@ -34,12 +35,16 @@ const PORTFOLIO = {
       // photo, film & writing
       "Photography & Videography", "35mm Film Photography", "Filmmaking", "Editorial & Fashion Photography", "Art Direction", "Writing",
       "Lightroom", "Premiere Pro", "Photoshop",
-      // code
-      "p5.js", "JavaScript", "HTML & CSS",
+      // design & research
+      "Prototyping", "User Research", "Participatory Design", "Public Intervention", "Character Design",
+      // code & electronics
+      "p5.js", "JavaScript", "HTML & CSS", "Arduino", "Physical Computing",
       // making
-      "Grasshopper", "3D Printing", "Arduino", "Laser Cutting", "Woodworking",
+      "Grasshopper", "3D Printing", "Laser Cutting", "Woodworking", "Sewing", "Patternmaking", "Printmaking",
+      // sound
+      "DJing",
       // science
-      "Biomaterials", "Bioinspired Design", "Thermogravimetric Analysis (TGA)", "Differential Scanning Calorimetry (DSC)",
+      "Biomaterials", "Bioinspired Design", "Biomimetics", "Thermogravimetric Analysis (TGA)", "Differential Scanning Calorimetry (DSC)",
     ],
     links: [
       { label: "Email", href: "mailto:kyrahusen@gmail.com,husek870@newschool.edu" },
@@ -73,31 +78,31 @@ const PORTFOLIO = {
           title: "Love Should Change You.",
           year: "2026",
           description: "A short film accompanying a poem about love.",
-          body: "When I made this film, I was feeling especially compelled to make a piece about love. I realized I had been avoiding it because I was afraid I couldn't do the love I'd experienced justice. The challenge was to capture the joy of being in love, of being in a healthy relationship, in so few words and so little footage. Also, most love stories rely on drama, but a healthy love doesn't have this. So how could I keep the audience compelled to watch?",          
-          tags: ["Writing","Filmmaking"],
+          body: ["When I made this film, I felt especially compelled to make a piece about love. I realized I had been avoiding the subject because I was afraid I couldn't do the love I'd experienced justice. The challenge was to capture the joy of being in love, and of being in a healthy relationship, in so few words and so little footage. Most love stories also rely on drama, but a healthy love doesn't have any. So how could I keep the audience watching?"],
+          tags: ["Writing", "Filmmaking"],
           cover: "img/photo/lovefilm/lovethumbnail.jpg",
           embed: "https://www.youtube.com/embed/gOcPYc3z20g?si=N-dwdQYKtW4LMrqP",
           embedRatio: "16 / 9",
-          textFirst: true
+          textFirst: true,
         },
-          {
+        {
           title: "NYFW People's Runway 2026",
           year: "2026",
-          description: "BTS Shots for Quine Li",
-          body: ["For NYFW, I had the privilege of working with Kuai Li, the designer behind Quine Li, a Brooklyn-based brand known for its sculptural womenswear that has dressed the likes of Kylie Jenner, Megan Thee Stallion and Michelle Yeoh. Quine Li was one of five emerging Brooklyn designers featured in KidSuper's People's Runway at Brooklyn Borough Hall. While volunteering to dress models backstage, I brought my camera along to capture these shots."],          
+          description: "Behind-the-scenes shots for Quine Li.",
+          body: ["For NYFW, I had the privilege of working with Kuai Li, the designer behind Quine Li, a Brooklyn-based brand known for its sculptural womenswear that has dressed the likes of Kylie Jenner, Megan Thee Stallion and Michelle Yeoh. Quine Li was one of five emerging Brooklyn designers featured in KidSuper's People's Runway at Brooklyn Borough Hall. While volunteering to dress models backstage, I brought my camera along to capture these shots."],
+          tags: ["Fashion", "Backstage"],
           cover: "img/photo/nyfw26/DSC03336 copy.jpg",
           images: [
             "img/photo/nyfw26/DSC03336 copy.jpg",
             ["img/photo/nyfw26/DSC03309 copy.jpg", "img/photo/nyfw26/DSC03324 copy.jpg", "img/photo/nyfw26/DSC03365-2 copy.jpg"],
           ],
-        },             
+        },
         {
           title: "Africa 2026",
           year: "2026",
           description: "Flicks from a trip to South Africa, Rwanda and Kenya.",
-          body: ["It's always a treat to document wildlife. Animals are unpredictable, so it's always a dopamine hit when I produce a photo I am happy with."
-          ],          
-          tags: [],
+          body: ["It's always a treat to document wildlife. Animals are unpredictable, so getting a photo I'm happy with is a real dopamine hit."],
+          tags: ["Wildlife", "Travel"],
           cover: "img/photo/africa2026/DSC02623 copy.jpg",
           images: [
             "img/photo/africa2026/DSC02027 copy.jpg",
@@ -106,13 +111,12 @@ const PORTFOLIO = {
             ["img/photo/africa2026/DSC02207 copy.jpg", "img/photo/africa2026/DSC02400 copy.jpg"],
             ["img/photo/africa2026/DSC02653 copy.jpg", "img/photo/africa2026/DSC02176 copy.jpg"],
           ],
-        }, 
+        },
         {
           title: "Thread Magazine SS23",
           year: "Spring 2023",
           description: "Photos for Thread, Cornell University's premier fashion magazine.",
-          body: ["The theme of the SS23 issue was 'Chosen Families.' These photos were for the 'Under the House' spread, which focused on the repression of identity that queer individuals experience when they don't have a supportive family and on the importance of finding a chosen family. I also co-directed this spread, bringing together the vision of the editorial writers with the work of the photographers, makeup artist, and set designers."
-          ],          
+          body: ["The theme of the SS23 issue was \"Chosen Families.\" These photos were for the \"Under the House\" spread, which focused on the repression of identity that queer people experience without a supportive family, and on the importance of finding a chosen family. I also co-directed this spread, bringing the vision of the editorial writers together with the work of the photographers, makeup artist and set designers."],
           tags: ["Fashion", "Editorial"],
           cover: "img/photo/thread/IMG_7120 copy.jpg",
           images: [
@@ -120,53 +124,57 @@ const PORTFOLIO = {
             ["img/photo/thread/IMG_6984 copy.jpg", "img/photo/thread/IMG_7192 copy.jpg"],
             "img/photo/thread/brainstorm.jpg",
           ],
-        },      
+        },
         {
           title: "Serengeti",
           year: "July 2022",
-          description: "Intimate portraits of wild animals on 35mm film.",
-          body: ["I wanted to challenge myself by shooting only with my 35mm analog camera, which has no zoom lens. Wildlife photography is usually approached with gigantic zoom lenses, but I was curious to see what I could create without one. The result is a series of intimate portraits of wild animals. The animals look gentle rather than threatening, the way we're so often warned they are."],
-          tags: ["35mm"],
+          description: "Intimate portraits of wild animals, on 35mm film.",
+          body: ["I wanted to challenge myself by shooting only with my 35mm analog camera, which has no zoom lens. Wildlife photography is usually approached with gigantic zoom lenses, but I was curious to see what I could create without one. The result is a series of intimate portraits of wild animals. Instead of the threatening creatures we're so often warned about, they come across as gentle."],
+          tags: ["35mm", "Wildlife"],
           cover: "img/photo/tanzania/000022520025.jpg",
           images: [["img/photo/tanzania/000022520012.jpg", "img/photo/tanzania/000022520009.jpg", "img/photo/tanzania/000022520011.jpg"],
             "img/photo/tanzania/000022520006.jpg",
           ],
         },
-            { title: "Borneo", 
-          year: "June 2022", 
-          cover: "img/photo/borneo/000007130016.jpg", 
-          description: "Critically endangered orangutans in Borneo on 35mm film.",
-          body:"On a personal trip to Tanjung Puting, Borneo, I had the privilege of observing these gentle giants.", 
-          tags: ["35mm"], 
+        {
+          title: "Borneo",
+          year: "June 2022",
+          description: "Critically endangered orangutans in Borneo, on 35mm film.",
+          body: ["On a personal trip to Tanjung Puting, Borneo, I had the privilege of observing these gentle giants."],
+          tags: ["35mm", "Wildlife"],
+          cover: "img/photo/borneo/000007130016.jpg",
           images: [
             "img/photo/borneo/000007130016.jpg",
-            ["img/photo/borneo/8jRZE.jpg","img/photo/borneo/M85zP.jpg","img/photo/borneo/g9n4p.jpg"],
-            ["img/photo/borneo/000007130004.jpg","img/photo/borneo/000007130023.JPG"],
-          
-          ]},
-            { title: "Legian Boardriders", 
-          year: "May 2022", 
-          cover: "img/photo/legian/000013790028.JPG", 
-          description: "Surf competition, captured on 35mm film.", 
-          body:"While learning to surf in Bali, I had the opportunity to document a local surf competition.",
-          tags: ["35mm"], 
-          images:[["img/photo/legian/000013790024 2.JPG","img/photo/legian/000013790019.jpg"],
+            ["img/photo/borneo/8jRZE.jpg", "img/photo/borneo/M85zP.jpg", "img/photo/borneo/g9n4p.jpg"],
+            ["img/photo/borneo/000007130004.jpg", "img/photo/borneo/000007130023.JPG"],
+          ],
+        },
+        {
+          title: "Legian Boardriders",
+          year: "May 2022",
+          description: "A surf competition, captured on 35mm film.",
+          body: ["While learning to surf in Bali, I had the opportunity to document a local surf competition."],
+          tags: ["35mm", "Sports"],
+          cover: "img/photo/legian/000013790028.JPG",
+          images: [
+            ["img/photo/legian/000013790024 2.JPG", "img/photo/legian/000013790019.jpg"],
             "img/photo/legian/000013790022.JPG",
             "img/photo/legian/000013790027.JPG",
             "img/photo/legian/000013790028.JPG",
             "img/photo/legian/000013790031.JPG",
-            ["img/photo/legian/000013790033.jpg","img/photo/legian/0000050369.jpg"]
-          ],},
-          {
+            ["img/photo/legian/000013790033.jpg", "img/photo/legian/0000050369.jpg"],
+          ],
+        },
+        {
           title: "Photo Diary",
           year: "Ongoing",
           description: "Moments from my personal life.",
-          tags: [],
+          tags: ["Digital", "35mm"],
           cover: "img/photo/film-diary/DSCN0382 copy.jpg",
           body: [
-            "Some photos I've taken over the years that I really like, but don't belong in any specific project. Sometimes photography comes with a goal and at other times it's just about capturing what I find interesting.",
+            "These are photos I've taken over the years that I really like but that don't belong to any specific project. Sometimes photography comes with a goal, and other times it's just about capturing what I find interesting.",
           ],
-                    images: [
+          images: [
             ["img/photo/film-diary/DSC03213 copy.jpg", "img/photo/film-diary/DSC01991 copy.jpg", "img/photo/film-diary/DSC01989 copy.jpg"],
             ["img/photo/film-diary/DSC00825 copy.jpg", "img/photo/film-diary/DSCN0382 copy.jpg"],
             ["img/photo/film-diary/IMG_4350 copy.JPG", "img/photo/film-diary/IMG_4355 copy.JPG", "img/photo/film-diary/IMG_4362 copy.JPG"],
@@ -182,7 +190,7 @@ const PORTFOLIO = {
       title: "Bioengineering",
       short: "Bioengineering",
       projects: [
-                {
+        {
           title: "Sweat-Responsive T-Shirt",
           year: "Spring 2026",
           description: "A shirt that opens vents when it detects the wearer's sweat, inspired by butterfly wings.",
@@ -200,7 +208,7 @@ const PORTFOLIO = {
           images: [
             "img/bioengineering/sweatresponsiveshirt/shirt1.jpg",
           ],
-        },        
+        },
         {
           title: "Biofoam",
           year: "2025–2026",
@@ -219,7 +227,7 @@ const PORTFOLIO = {
             "img/bioengineering/biofoam/biofoam3.png",
             ["img/bioengineering/biofoam/biofoam4.jpg", "img/bioengineering/biofoam/biofoam5.jpg"],
           ],
-        },        
+        },
         {
           title: "Biodegradable Film",
           year: "2023–2024",
@@ -247,10 +255,10 @@ const PORTFOLIO = {
       title: "Interactive Installation",
       short: "Installation",
       projects: [
-                {
+        {
           title: "Not So Alien",
           year: "2026",
-          description: "Giving aliens to strangers to stick around New York City",
+          description: "Giving aliens to strangers to stick around New York City.",
           tags: ["Installation", "Public Intervention", "Participatory Design", "Character Design"],
           cover: "img/installation/alien/aliens.JPG",
           body: [
@@ -262,8 +270,8 @@ const PORTFOLIO = {
           images: [
             "img/installation/alien/mebench.jpg",
             ["img/installation/alien/aliens.JPG", "img/installation/alien/bench.jpg"],
-            { src: "img/installation/alien/flowchat.png"},
-            { src: "img/installation/alien/presentationscreenshot.png"},
+            "img/installation/alien/flowchat.png",
+            "img/installation/alien/presentationscreenshot.png",
           ],
         },
         {
@@ -275,8 +283,8 @@ const PORTFOLIO = {
           body: [
             "Bryant Park is an oxymoron: it is a relaxed, natural space tucked away in a bustling city. When looking up at the sky, you see a high density of trees and buildings. Knowing that many tourists frequent Bryant Park, we placed a mirror there to encourage mirror selfies that capture this oxymoron. More than 20 people took selfies in a span of one hour.",
             "Out of curiosity, we wondered whether there would be more interaction in Times Square. When we moved the mirror there, no one stopped. The environment a person is in significantly affects how observant they are of their surroundings. While Times Square is crowded, people are constantly moving and likely overwhelmed, which leaves them no mental space to notice the mirror. Bryant Park, on the other hand, is a more relaxed environment. We placed the mirror at a choke point where people are funneled out of the park: a high volume of people walk past, but at a more leisurely pace than in Times Square, which made them more likely to stop and use it.",
-            "Back in Bryant Park, we wanted to make each interaction last longer and give it more meaning. I created a fill-in-the-blank \"I am...\" statement out of cardboard for people to complete. Unfortunately, no one used it. This might be because \"I am\" statements felt too daunting to fill in, or because the Velcro pieces on the back of the cardboard weren't obvious enough. We also added props, like a Statue of Liberty crown and the witch's hat from Wicked, and sticky notes for people to leave messages instead of just markers. We had realized that markers had a connotation of permanence, and people were afraid to mess up the already well-decorated mirror.",
-            "Overall, the most notable interaction was when a lady was trying to take a selfie with her dog, and a group of strangers held food behind the mirror so that the dog would look as if it were posing for the photo. It was fun to see how small changes can shape the behavior of people. This project taught me the importance of intuitive design and site surveying when it comes to building an interactive experience.",
+            "Back in Bryant Park, we wanted to make each interaction last longer and give it more meaning. I created a fill-in-the-blank \"I am...\" statement out of cardboard for people to complete. Unfortunately, no one used it. This might be because \"I am\" statements felt too daunting to fill in, or because the Velcro pieces on the back of the cardboard weren't obvious enough. We also added props, like a Statue of Liberty crown and the witch's hat from Wicked, and sticky notes for people to leave messages instead of just markers. We realized that markers felt permanent, so people were afraid to mess up the already well-decorated mirror.",
+            "Overall, the most notable interaction was when a lady was trying to take a selfie with her dog, and a group of strangers held food behind the mirror so that the dog would look as if it were posing for the photo. It was fun to see how small changes can shape people's behavior. This project taught me the importance of intuitive design and site surveying when it comes to building an interactive experience.",
           ],
           images: [
             "img/installation/mirror/DSC03431 copy.jpg",
@@ -287,26 +295,115 @@ const PORTFOLIO = {
             ["img/installation/mirror/IMG_0150.jpg", "img/installation/mirror/IMG_0149.jpg"],
           ],
           collaborators: ["Caroline Li", "Chiara Yang"],
-        },],
-    },
-    {
-      id: "fabrication",
-      color: "#2ec4d6",
-      title: "Fabrication",
-      short: "Fabrication",
-      projects: [
-        { title: "Furniture Piece", year: "2026", description: "Materials, process and dimensions, plus what you learned making it.", tags: ["Wood", "CNC"], link: "https://example.com", image: "" },
-        { title: "Laser-cut Object", year: "2025", description: "What it is, what it's made of, and how many iterations it took.", tags: ["Laser cutting", "Acrylic"], link: "https://example.com", image: "" },
+        },
       ],
     },
     {
-      id: "experiments",
-      color: "#f4a3dc",
-      title: "Experiments",
-      short: "Experiments",
+      id: "sidequests",
+      color: "#2ec4d6",
+      title: "Sidequests",
+      short: "Sidequests",
       projects: [
-        // Replace this placeholder with your first experiment (same format as the other projects)
-        { title: "Experiment Title", year: "2026", description: "A line or two about what you tried and what happened.", tags: ["Experiment"] },
+        {
+          title: "Wood Stool",
+          year: "2026",
+          description: "A stool made out of maple and walnut.",
+          tags: ["Woodworking", "Joinery", "Furniture"],
+          cover: "img/sidequests/stool/DSC03599 copy.jpg",
+          body: [
+            "I wanted to take advantage of the Parsons wood shop and try woodworking for the first time ever. Since I was just starting out, I replicated a stool by Hess Woodwork that I found online. This let me focus on learning the tools and techniques of woodworking.",
+            "Every piece started as a maple or walnut plank. Before I could cut anything, I had to mill each plank so it was flat, with every edge at a clean 90 degrees. Otherwise, nothing would line up later. Then, I cut the planks into smaller pieces on the miter saw and table saw, and glued and clamped them together to build the three main parts of the stool: the two legs and the top.",
+            "To put it all together, I relied on joinery. The two legs fit into gaps I left in the top, and a stretcher between the legs keeps them stable. I cut slots and wedges on the band saw, then hammered the wedges into the slots to lock every joint in place. To finish, I sanded the whole stool smooth with an orbital sander and coated it in Danish oil, which brings out the natural color of the wood.",
+            "Overall, I am really happy with how my first woodworking project turned out.",
+          ],
+          images: [
+            // the finished stool
+            ["img/sidequests/stool/DSC03599 copy.jpg", "img/sidequests/stool/DSC03600 copy.jpg", "img/sidequests/stool/DSC03602 copy.jpg"],
+            // process
+            "img/sidequests/stool/vid.MP4",
+            { src: "img/sidequests/stool/IMG_1576.jpg", caption: "The two legs and the top" },
+            ["img/sidequests/stool/IMG_1678.jpg", "img/sidequests/stool/p.jpeg", "img/sidequests/stool/IMG_1749.jpg"],
+          ],
+        },
+        {
+          title: "Chiffon Poncho",
+          year: "2026",
+          description: "A flowy top to throw over a simple outfit and elevate it.",
+          tags: ["Sewing", "Patternmaking", "Fashion Design"],
+          cover: "img/sidequests/poncho/DSC03562 copy.jpg",
+          body: [
+            "I like to dress pretty simply and let one statement piece elevate the look, instead of going loud with the whole outfit. My wardrobe was missing something elevated, but still easy and casual. I'd often find myself trying to throw an outfit together before going out to dinner and getting stuck, so I wanted to make a top I could throw over something simple.",
+            "In the Garment District, I found a sheer, flowy chiffon. I made my own pattern and went through two drafts. I wanted a pleated look at the center of the chest, which I hand-sewed in place. The first draft was really a test, to figure out where to stitch the pleats and how long the top should be. Overall, I'm happy with how this piece turned out, but next time I'd work on a mannequin and pin the pleats into place.",
+          ],
+          images: [
+            "img/sidequests/poncho/DSC03562 copy.jpg",
+            ["img/sidequests/poncho/DSC03550 copy.jpg", "img/sidequests/poncho/DSC03551 copy.jpg", "img/sidequests/poncho/DSC03554 copy.jpg"],
+            { src: "img/sidequests/poncho/pattern.png", caption: "My pattern" },
+          ],
+        },
+        {
+          title: "Subway Mix",
+          year: "2026",
+          description: "Mixing rhythmic sounds of the subway with songs I listen to.",
+          tags: ["DJing", "Sound"],
+          cover: "img/sidequests/subwaymix/cov.png",
+          body: [
+            "When I'm on the subway, the sounds around me are so repetitive and rhythmic, and I find them satisfying. As a short experiment, I wondered whether I could mix sounds of the subway into songs I listen to every day, using my DJ deck.",
+            "I didn't end up making a full set, but yes, the subway mixes in surprisingly well.",
+          ],
+          embed: "https://youtu.be/YOUR-VIDEO-ID",
+          embedRatio: "16 / 9",
+          images: [
+            "img/sidequests/subwaymix/IMG_0237 copy.mp4",
+          ],
+        },
+        {
+          title: "City Stamps",
+          year: "2026",
+          description: "Turning the textures of the city into stamps.",
+          tags: ["Laser Cutting", "Photoshop", "Printmaking"],
+          cover: "img/sidequests/stamp/cov.png",
+          body: [
+            "Walking around New York, I realized there are so many cool patterns that we take for granted.",
+            "Just outside my school building, I photographed some of the metalwork. With the magic of Photoshop, I turned one of those patterns into a design I could laser-cut into a linoleum block, which became a stamp.",
+          ],
+          images: [
+            // the metalwork outside school
+            ["img/sidequests/stamp/IMG_0178.jpeg", "img/sidequests/stamp/IMG_0180.jpeg"],
+            "img/sidequests/stamp/IMG_0181.jpeg",
+            // design, laser cutting, the stamp
+            { src: "img/sidequests/stamp/RubberStamp copy.png", caption: "The design, made in Photoshop" },
+            [
+              { src: "img/sidequests/stamp/lasercut.JPG", caption: "Laser cutting the linoleum" },
+              "img/sidequests/stamp/IMG_0275.JPEG",
+            ],
+            // prints
+            "img/sidequests/stamp/Untitled 3.JPEG",
+          ],
+        },
+        {
+          title: "Sculptural Lamp",
+          year: "2026",
+          description: "A lamp that turns on automatically when the room is dark.",
+          tags: ["Arduino", "Physical Computing", "Sculpture", "Lighting"],
+          cover: "img/sidequests/lamp/DSC03474 copy.jpg",
+          body: [
+            "I wanted a night light that I'd never have to think about. When the room gets dark, it automatically turns on.",
+            "The lampshade started as chicken wire, which I covered in ribbons and super-glued in place. The ribbons were more transparent than I had anticipated, so I lined the inside of the lampshade with muslin to soften the light. This shows off the texture of the ribbons instead of drowning it out.",
+            "To automate the lamp, I wired the lamp base to a relay controlled by an Arduino. The Arduino reads a photoresistor in a voltage divider circuit, so it can tell when the room gets dark and switch the lamp on.",
+          ],
+          images: [
+            "img/sidequests/lamp/DSC03474 copy.jpg",
+            "img/sidequests/lamp/LampshadeFinal copy.mp4",
+            ["img/sidequests/lamp/DSC03461 copy.jpg", "img/sidequests/lamp/DSC03480 copy.jpg"],
+            "img/sidequests/lamp/DSC03489 copy.jpg",
+            [
+              { src: "img/sidequests/lamp/IMG_0169.jpg", caption: "Planning" },
+              { src: "img/sidequests/lamp/IMG_0168 copy.jpg", caption: "Building the shade" },
+              { src: "img/sidequests/lamp/IMG_0171.jpg", caption: "The Arduino circuit" },
+            ],
+          ],
+        },
       ],
     },
     {
@@ -322,7 +419,7 @@ const PORTFOLIO = {
           tags: ["p5.js", "OpenProcessing"],
           embed: "https://openprocessing.org/sketch/3003542/embed/?plusEmbedHash=5e91c268&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
-          cover: "img/coding/basic-shapes.jpg", 
+          cover: "img/coding/basic-shapes.jpg",
           body: ["For this class assignment, a classmate described a memory to me, and I recreated it as a painting made entirely with code. Their memory was a sunset over a lake, so I reflected and rotated shapes across an axis to mirror the sky in the water. I used the MULTIPLY blend mode so the reflected shapes appear darker, the way a real reflection would."],
           images: [
             // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
@@ -337,8 +434,8 @@ const PORTFOLIO = {
           tags: ["p5.js", "OpenProcessing"],
           embed: "https://openprocessing.org/sketch/3012791/embed/?plusEmbedHash=59bb8102&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
-          cover: "img/coding/expressions.jpg", 
-          body: ["Press the space bar to generate a new expression, then press H to turn on a paintbrush and give the face some hair. Use the color picker to change the colors. For this class assignment, I used random() twice: once to pick one of three mouths (a smile, a frown, or a straight line), and once to tilt the eyebrows at a random angle, mirrored so they always match. Together, they create a new mood with every press. The hairbrush only paints near the edge of the face, so the hair always frames it."],
+          cover: "img/coding/expressions.jpg",
+          body: ["Press the space bar to generate a new expression, then press H to turn on a paintbrush and give the face some hair. Use the color picker to change the colors. For this class assignment, I used random() twice: once to pick one of three mouths (a smile, a frown or a straight line), and once to tilt the eyebrows at a random angle, mirrored so they always match. Together, they create a new mood with every press. The hairbrush only paints near the edge of the face, so the hair always frames it."],
           images: [
             // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
           ],
@@ -348,15 +445,16 @@ const PORTFOLIO = {
         {
           title: "What Time Is It Really?",
           year: "2026",
-          description: "An exploration into our perception of time",
+          description: "An exploration of how we perceive time.",
           tags: ["p5.js", "OpenProcessing"],
           embed: "https://openprocessing.org/sketch/3023331/embed/?plusEmbedHash=20ba8ca3&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
           cover: "img/coding/time.jpg",
-          body: [ "Whenever I sleep in, my whole day feels shifted, like my body clock is running a few hours behind the real one. This sketch puts that feeling on screen. You enter the time you woke up, and it compares that to an 'ideal' wake-up time of 7:30 AM. It then subtracts the difference from the current time and shows you what time it feels like.",
-                  "The reaction changes depending on how late you got up. If you're on time or early, calm 😌 and ✨ emojis pulse gently around the clock. Up to two hours late, 🤔 emojis drift around the screen. More than two hours late, 😬 emojis flash in and out at random. Behind all three, the background keeps cycling through colors and the clock pulses in the middle.",
-                  "Built in p5.js. The background uses HSB color mode so the hue can loop continuously. The waving heading sizes each letter using a sine wave offset by its position in the line. The time math converts everything to minutes since midnight and wraps around 24 hours, so the perceived time stays correct when it crosses midnight."
-                ],
+          body: [
+            "Whenever I sleep in, my whole day feels shifted, like my body clock is running a few hours behind the real one. This sketch puts that feeling on screen. You enter the time you woke up, and it compares that to an 'ideal' wake-up time of 7:30 AM. It then subtracts the difference from the current time and shows you what time it feels like.",
+            "The reaction changes depending on how late you got up. If you're on time or early, calm 😌 and ✨ emojis pulse gently around the clock. Up to two hours late, 🤔 emojis drift around the screen. More than two hours late, 😬 emojis flash in and out at random. Behind all three, the background keeps cycling through colors and the clock pulses in the middle.",
+            "I built it in p5.js. The background uses HSB color mode so the hue can loop continuously. The waving heading sizes each letter using a sine wave offset by its position in the line. The time math converts everything to minutes since midnight and wraps around 24 hours, so the perceived time stays correct when it crosses midnight.",
+          ],
           images: [
             // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
           ],
@@ -366,19 +464,21 @@ const PORTFOLIO = {
         {
           title: "Exquisite Cadaver",
           year: "2026",
-          description: "A group exquisite corpse in p5.js. Each of us drew one part of the body, then we stitched them into one figure",          tags: ["p5.js", "OpenProcessing"],
+          description: "A group exquisite cadaver in p5.js: each of us drew one part of the body, then we stitched them into one figure.",
+          tags: ["p5.js", "OpenProcessing"],
           embed: "https://openprocessing.org/sketch/3031171/embed/?plusEmbedHash=a2567d34&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
-          cover: "img/coding/cadaver.jpg", // card image, e.g. "img/coding-sketch.jpg"
+          cover: "img/coding/cadaver.jpg",
           collaborators: [
             { name: "Anirudh Yanambaka", role: "Torso" },
             { name: "Ferril Parambil", role: "Legs" },
           ],
-          body: ["An exquisite corpse in p5.js, made with Anirudh Yanambaka and Ferril Parambil. Each of us drew one part of the body separately: I made the head, Anirudh made the torso and Ferril made the legs. We then stacked them into a single 400 × 600 canvas. Each part is clipped to its own band of the canvas, and the bands overlap slightly so the body joins up at the neck and waist.",
-                "Head (Kyra): a drawing that builds itself up out of dots. Every frame, the sketch samples random pixels from the original image and draws a dot wherever the image is dark, in whatever color you choose with the color picker. The dots never get erased, so the face slowly fills in, and switching colors partway through layers new colors over the old ones.",
-                "Torso (Anirudh Yanambaka): a bear-cyborg, with fur and claws on one half and armor plating and a glowing chest reactor on the other. Its arm cannon follows your mouse, and clicking fires a laser that stretches out to the cursor, flashes and fades.",
-                "Legs (Ferril Parambil): Yelena, a ballerina in a ball and chain, dancing to The Nutcracker. On her own she pirouettes, with her skirt spinning and her raised leg circling the standing one. Press and hold in the bottom third of the canvas and she bends into a plié; let go and she jumps. The chain is simulated with physics, so it swings, drags and settles on the floor as she moves."
-                ],
+          body: [
+            "An exquisite corpse in p5.js, made with Anirudh Yanambaka and Ferril Parambil. Each of us drew one part of the body separately: I made the head, Anirudh made the torso and Ferril made the legs. We then stacked them into a single 400 × 600 canvas. Each part is clipped to its own band of the canvas, and the bands overlap slightly so the body joins up at the neck and waist.",
+            "Head (Kyra): a drawing that builds itself up out of dots. Every frame, the sketch samples random pixels from the original image and draws a dot wherever the image is dark, in whatever color you choose with the color picker. The dots never get erased, so the face slowly fills in, and switching colors partway through layers new colors over the old ones.",
+            "Torso (Anirudh Yanambaka): a bear-cyborg, with fur and claws on one half and armor plating and a glowing chest reactor on the other. Its arm cannon follows your mouse, and clicking fires a laser that stretches out to the cursor, flashes and fades.",
+            "Legs (Ferril Parambil): Yelena, a ballerina in a ball and chain, dancing to The Nutcracker. On her own she pirouettes, with her skirt spinning and her raised leg circling the standing one. Press and hold in the bottom third of the canvas and she bends into a plié; let go and she jumps. The chain is simulated with physics, so it swings, drags and settles on the floor as she moves.",
+          ],
           images: [
             // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
           ],
@@ -388,12 +488,14 @@ const PORTFOLIO = {
         {
           title: "LED Board for Mirror Selfie",
           year: "2026",
-          description: "A glowing LED sign that only reads the right way in a mirror",          
+          description: "A glowing LED sign that only reads the right way in a mirror.",
+          tags: ["p5.js", "OpenProcessing"],
           embed: "https://openprocessing.org/sketch/3032826/embed/?plusEmbedHash=fc3a4f0c&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
-          cover: "img/coding/mirrorselfie.jpg", // card image, e.g. "img/coding-sketch.jpg"
-          body: ["Type in the box and the sign updates live. Words wrap at ten characters per line, words that are too long get split, and the dots shrink to fit so longer messages always stay on the canvas.",
-            "When I take a mirror selfie, any text in the shot comes out backwards: shirts, signs, the back of my phone case. This sketch turns that into the whole point. It's a yellow LED sign that writes out whatever you type, but mirrored, so it reads correctly only when you hold it up to a mirror or see it in a mirror selfie.", 
+          cover: "img/coding/mirrorselfie.jpg",
+          body: [
+            "Type in the box and the sign updates live. Words wrap at ten characters per line, words that are too long get split, and the dots shrink to fit so longer messages always stay on the canvas.",
+            "When I take a mirror selfie, any text in the shot comes out backwards: shirts, signs, the back of my phone case. This sketch turns that into the whole point. It's a yellow LED sign that writes out whatever you type, but mirrored, so it reads correctly only when you hold it up to a mirror or see it in a mirror selfie.",
             "Each letter is a 5 × 7 grid of 'bulbs', hand-coded as rows of 1s and 0s that say which lights turn on. Every bulb position is flipped horizontally across the canvas, which reverses the whole message, letters included. Lit bulbs are drawn as three stacked circles of increasing brightness to fake a soft glow, and the unlit ones stay dimly visible like a real sign.",
             ],
           images: [
@@ -403,15 +505,18 @@ const PORTFOLIO = {
           linkLabel: "View on OpenProcessing",
         },
         {
-          title: "How Much Do I walk?",
+          title: "How Much Do I Walk?",
           year: "2026",
-          description: "A week of my life in step counts, as an interactive fall calendar",          embed: "https://openprocessing.org/sketch/3042951/embed/?plusEmbedHash=848d8998&userID=608381&plusEmbedTitle=true&show=sketch",
+          description: "A week of my life in step counts, as an interactive fall calendar.",
+          tags: ["p5.js", "OpenProcessing", "Data Visualization"],
+          embed: "https://openprocessing.org/sketch/3042951/embed/?plusEmbedHash=848d8998&userID=608381&plusEmbedTitle=true&show=sketch",
           embedRatio: "1 / 1",
-          cover: "img/coding/walk.jpg", // card image, e.g. "img/coding-sketch.jpg"
-          body: ["A data diary of one week in October, from Friday the 16th to Thursday the 22nd. I tracked my steps every day and wrote a short note about what I did. This sketch turns that into a small calendar you can click through.",
+          cover: "img/coding/walk.jpg",
+          body: [
+            "A data diary of one week in October, from Friday the 16th to Thursday the 22nd. I tracked my steps every day and wrote a short note about what I did. This sketch turns that into a small calendar you can click through.",
             "Each day is a circle in the October grid. Hover over a date and it lights up gold; click it to see how many steps I walked that day, along with a note explaining the number. Some days were 14,000 steps of bead hunting and shoe sales; others were 3,500 steps of working at home (again).",
-            "Built in p5.js with an autumn palette of burnt orange, terracotta, harvest gold and chocolate brown. The steps, dates and notes are stored in matching arrays, and each date's position on the grid is worked out from its day of the month."
-            ],
+            "Built in p5.js with an autumn palette of burnt orange, terracotta, harvest gold and chocolate brown. The steps, dates and notes are stored in matching arrays, and each date's position on the grid is worked out from its day of the month.",
+          ],
           images: [
             // { src: "img/assignment-1-process.jpg", caption: "Early sketches" },
           ],
