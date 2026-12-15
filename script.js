@@ -346,16 +346,13 @@ const PORTFOLIO = {
           year: "2026",
           description: "Mixing rhythmic sounds of the subway with songs I listen to.",
           tags: ["DJing", "Sound"],
-          cover: "img/sidequests/subwaymix/cov.png",
+          cover: "img/sidequests/subwaymix/cov.PNG",
           body: [
             "When I'm on the subway, the sounds around me are so repetitive and rhythmic, and I find them satisfying. As a short experiment, I wondered whether I could mix sounds of the subway into songs I listen to every day, using my DJ deck.",
             "I didn't end up making a full set, but yes, the subway mixes in surprisingly well.",
           ],
-          embed: "https://youtu.be/YOUR-VIDEO-ID",
+          embed: "https://youtu.be/MFh3C0Jg7l8",
           embedRatio: "16 / 9",
-          images: [
-            "img/sidequests/subwaymix/IMG_0237 copy.mp4",
-          ],
         },
         {
           title: "City Stamps",
